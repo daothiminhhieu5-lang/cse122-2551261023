@@ -1,0 +1,52 @@
+body{
+    background-color: #FFFFFF;
+    padding: 24px;
+    margin: 0;
+    font-family:"Times New Roman", times, serif;
+    font-size: 20px;
+}
+
+.banner{
+    background: #1565C0;
+    color: #FFFFFF;
+    text-align: right;
+
+}
+
+.bai-viet{
+    background: #FFFFFF;
+    
+    color: black;
+    text-align: left;
+
+}
+h1{
+    color: #1565C0;
+    font-size: 26px;
+    text-transform: uppercase;
+    text-align: center;
+}
+
+h1 span{
+    font-size: 0.7em;
+    display:block;
+}
+
+
+.bai-viet::first-letter{
+    color: #C62828;
+    font-size: 3rem;
+    font-weight: bold;
+    float: left;
+    line-height: 0.85;
+    padding: 0.1rem 0.35rem 0 0;
+    
+}
+
+.anh-noi{
+    display: block;
+    width: 100%;
+    max-height: 280px;
+    border-radius: 8px;
+    
+}
