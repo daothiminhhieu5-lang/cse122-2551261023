@@ -29,8 +29,11 @@ Du lịch
 Âm nhạc
 
 5. Cấu trúc thư mục
+
 index.html: Nội dung trang web.
+
 css/style.css: Định dạng giao diện.
+
 images/: Chứa hình ảnh.
 
 6. Cách chạy
