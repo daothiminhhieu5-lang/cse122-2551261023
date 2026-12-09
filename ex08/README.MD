@@ -1,4 +1,4 @@
-EX08 – Ai? Cái gì? Ở đâu? ...
+EX08 –  Cổng thông tin chuyên mục “Ai? Cái gì? Ở đâu?”
 
 1. Mục tiêu
 
@@ -17,6 +17,7 @@ Tạo liên kết đến các chuyên mục.
 Tạo liên kết quay về đầu trang.
 
 4. Các chuyên mục
+
 Tình yêu và gia đình
 Sức khỏe
 Du lịch
