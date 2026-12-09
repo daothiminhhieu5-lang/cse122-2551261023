@@ -84,3 +84,55 @@ body {
     line-height: 1.7;
 }
 
+@media screen and (max-width: 768px) {
+    body {
+        padding: 15px;
+    }
+
+    .khung-km {
+        width: 100%;
+    }
+
+    .than {
+        grid-template-columns: 1fr;
+        padding: 20px;
+        gap: 20px;
+    }
+
+    .cot-trai,
+    .cot-phai {
+        grid-column: 1;
+        grid-row: auto;
+        padding: 0;
+    }
+
+    .vach {
+        display: none;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .khung-km header h1 {
+        font-size: 18px;
+    }
+
+    .daiphu {
+        font-size: 12px;
+    }
+
+    .anh-km {
+        float: none;
+        display: block;
+        width: 100%;
+        max-width: 220px;
+        margin: 0 auto 15px;
+    }
+
+    .than h3 {
+        font-size: 14px;
+    }
+
+    .than ul {
+        font-size: 13px;
+    }
+}
