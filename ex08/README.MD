@@ -5,16 +5,24 @@ EX08 –  Cổng thông tin chuyên mục “Ai? Cái gì? Ở đâu?”
 Xây dựng trang web giới thiệu các chuyên mục và bài viết bằng HTML, CSS.
 
 2. Công nghệ sử dụng
-HTML
-CSS
+
+-HTML
+
+-CSS
 
 3. Nội dung thực hiện
-Tạo tiêu đề trang web.
-Tạo thanh danh mục bên trái.
-Hiển thị nội dung các chuyên mục bên phải.
-Hiển thị tiêu đề, mô tả và hình ảnh bài viết.
-Tạo liên kết đến các chuyên mục.
-Tạo liên kết quay về đầu trang.
+
+-Tạo tiêu đề trang web.
+
+-Tạo thanh danh mục bên trái.
+
+-Hiển thị nội dung các chuyên mục bên phải.
+
+-Hiển thị tiêu đề, mô tả và hình ảnh bài viết.
+
+-Tạo liên kết đến các chuyên mục.
+
+-Tạo liên kết quay về đầu trang.
 
 4. Các chuyên mục
 
