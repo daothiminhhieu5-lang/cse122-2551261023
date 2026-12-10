@@ -1,6 +1,6 @@
 Bài 09: Trang Hồ sơ cá nhân (CV)
 
--Sinh viên: (Họ tên) – MSSV: 2551261023 – Môn: CSE122
+-Sinh viên: Đào Thị Minh Hiếu – MSSV: 2551261023 – Môn: CSE122
 
 -Công nghệ: HTML5, CSS3 (không dùng thư viện)
 
