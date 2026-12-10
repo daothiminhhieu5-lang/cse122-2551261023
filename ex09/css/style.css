@@ -116,3 +116,31 @@ p{
     }
 }
 
+@media (max-width: 640px) {
+    body {
+        padding: 12px;
+    }
+    .the-cv {
+        grid-template-columns: 1fr;
+        column-gap: 0;
+    }
+    .cot-trai,
+    .cot-phai {
+        grid-column: auto;   
+        grid-row: auto;
+    }
+    .cot-phai {
+        padding: 20px 16px;
+    }
+    .vach {
+        display: none;       
+    }
+    h1 {
+        font-size: 20px;
+        text-align: center;
+    }
+    .cot-trai ul {
+        padding: 0 8px;
+    }
+}
+
