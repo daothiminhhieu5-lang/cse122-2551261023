@@ -1,0 +1,65 @@
+* {
+  box-sizing: border-box;
+}
+
+/* Nền trang tối, chữ sáng */
+body {
+  margin: 0;
+  padding: 32px 16px;
+  background: #0f172a;
+  color: #e2e8f0;
+  font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+  line-height: 1.5;
+}
+
+/* Khung chính rộng 1000px, căn giữa */
+.thu-vien {
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.thu-vien header {
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+.thu-vien h1 {
+  margin: 0 0 6px;
+  font-size: 1.9rem;
+}
+
+.thu-vien header p {
+  margin: 0;
+  color: #94a3b8;
+  font-size: 0.95rem;
+}
+
+/* Lưới 3 cột bằng nhau, khoảng cách 18px */
+.luoi-anh {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+/* Khung từng ảnh: xoá lề mặc định 40px của figure */
+figure {
+  margin: 0;
+  background: #1e293b;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+/* Ảnh cùng cao 170px, cắt đều, không méo, không khe hở đáy */
+figure img {
+  display: block;
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+}
+
+figcaption {
+  padding: 10px 14px;
+  font-size: 0.85rem;
+  color: #e2e8f0;
+}
