@@ -148,6 +148,10 @@ button {
   background: #cbd5e1;
 }
 
+button:focus-visible {
+  outline: 3px solid rgba(15, 118, 110, 0.4);
+  outline-offset: 2px;
+}
 /* Màn hình hẹp: xếp 1 cột */
 @media (max-width: 560px) {
   .dong-2-cot {
