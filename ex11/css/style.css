@@ -2,7 +2,7 @@
   box-sizing: border-box;
 }
 
-/* Nền trang tối, chữ sáng */
+
 body {
   margin: 0;
   padding: 32px 16px;
@@ -12,7 +12,7 @@ body {
   line-height: 1.5;
 }
 
-/* Khung chính rộng 1000px, căn giữa */
+
 .thu-vien {
   width: 100%;
   max-width: 1000px;
@@ -35,14 +35,14 @@ body {
   font-size: 0.95rem;
 }
 
-/* Lưới 3 cột bằng nhau, khoảng cách 18px */
+
 .luoi-anh {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 18px;
 }
 
-/* Khung từng ảnh: xoá lề mặc định 40px của figure */
+
 figure {
   margin: 0;
   background: #1e293b;
@@ -50,7 +50,7 @@ figure {
   overflow: hidden;
 }
 
-/* Ảnh cùng cao 170px, cắt đều, không méo, không khe hở đáy */
+
 figure img {
   display: block;
   width: 100%;
