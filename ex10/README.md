@@ -1,38 +1,65 @@
-# Bài 10: Trang Biểu mẫu liên hệ khách hàng (HTML5 Form)
+Bài 10: Trang Biểu mẫu liên hệ khách hàng (HTML5 Form)
 
-Trang "Liên hệ với chúng tôi" gồm họ tên, email, số điện thoại, chủ đề, nội dung, hộp kiểm đồng ý nhận email và hai nút Gửi liên hệ / Nhập lại.
+Trang web Liên hệ với chúng tôi được xây dựng bằng HTML5 và CSS3, cho phép khách hàng nhập thông tin và gửi yêu cầu liên hệ.
 
-## Thông tin bài
+1. Thông tin bài tập
+Độ khó: Cơ bản.
+Trọng tâm: HTML5 Form, các loại trường nhập liệu và CSS Grid.
+Công nghệ: HTML5, CSS3.
+Giao diện: Responsive, hỗ trợ máy tính và thiết bị di động.
+Tài nguyên hình ảnh: Không sử dụng ảnh ngoài.
+2. Các thành phần của biểu mẫu
 
-- Độ khó: Cơ bản
-- Trọng tâm: `<form>`, `<label for>` liên kết `<input id>`, các kiểu `text` / `email` / `tel`, `<select>`, `<textarea>`, `checkbox`, nút `submit` / `reset`
-- Bố cục: CSS Grid cho hàng 2 cột (`1fr 1fr`, khoảng cách 16px), responsive xuống 1 cột trên màn hình hẹp
-- Màu sắc: xanh cổ vịt `#0f766e` (header, nút Gửi liên hệ), xám nhạt `#e2e8f0` (nút Nhập lại)
-- Không dùng ảnh ngoài
+Biểu mẫu gồm các trường:
 
-## Cấu trúc thư mục
+Họ và tên: input type="text".
+Email: input type="email".
+Số điện thoại: input type="tel".
+Chủ đề: select gồm Hỏi về khoá học, Hỗ trợ kỹ thuật và Khác.
+Nội dung: textarea với 4 hàng.
+Hộp kiểm đồng ý nhận email phản hồi.
+Hai nút Gửi liên hệ (submit) và Nhập lại (reset).
 
-```text
+Các nhãn được liên kết với trường nhập liệu thông qua thuộc tính for và id.
+
+3. Thiết kế giao diện
+Khung biểu mẫu rộng tối đa 660px, bo góc 12px, nền trắng và có đổ bóng.
+Header sử dụng màu xanh cổ vịt #0f766e, chữ trắng.
+Các trường nhập liệu được bố trí thành hai cột bằng CSS Grid.
+Khoảng cách giữa hai cột là 16px.
+Trên màn hình hẹp, biểu mẫu tự động chuyển thành một cột.
+Nút Gửi liên hệ có nền xanh cổ vịt #0f766e.
+Nút Nhập lại có nền xám nhạt #e2e8f0.
+4. Các cải tiến
+Sử dụng required để kiểm tra các trường bắt buộc.
+Sử dụng autocomplete hỗ trợ nhập thông tin.
+Sử dụng pattern kiểm tra định dạng số điện thoại.
+Giới hạn nội dung tối đa 500 ký tự bằng maxlength.
+Bổ sung hiệu ứng hover và focus cho các nút, trường nhập liệu.
+Thiết kế responsive cho màn hình điện thoại.
+5. Cấu trúc thư mục
+text
 ex10/
 ├── index.html
 ├── README.md
 └── css/
     └── style.css
-```
 
-## Cách chạy
+6. Cách chạy chương trình
 
-Cách 1: mở trực tiếp tệp `ex10/index.html` bằng trình duyệt.
+Cách 1: Mở trực tiếp tệp ex10/index.html bằng trình duyệt.
 
-Cách 2: chạy bằng máy chủ cục bộ:
+Cách 2: Sử dụng máy chủ cục bộ:
 
-```bash
+bash
 cd ex10
 python -m http.server 8000
-```
 
-Sau đó mở `http://localhost:8000` trên trình duyệt.
 
-## Demo
+Sau đó truy cập địa chỉ:
 
-[Xem mã nguồn bài 10](https://github.com/daothiminhhieu5-lang/cse122-2551261023/tree/main/ex10)
+http://localhost:8000
+
+7. Demo và mã nguồn
+
+[Xem mã nguồn bài 10 trên GitHub](https://github.com/daothiminhhieu5-lang/cse122-2551261023/tree/main/ex10)
