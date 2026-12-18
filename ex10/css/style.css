@@ -160,3 +160,13 @@ button:focus-visible {
     gap: 0;
   }
 }
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+select {
+  min-height: 44px;
+}
+
+button {
+  min-height: 44px;
+}
