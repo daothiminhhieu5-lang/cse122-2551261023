@@ -1,17 +1,24 @@
+:root {
+  --nen-trang: #0f172a;
+  --nen-khung: #1e293b;
+  --chu-chinh: #e2e8f0;
+  --chu-phu: #94a3b8;
+  --khoang-cach: 18px;
+  --bo-goc: 10px;
+}
+
 * {
   box-sizing: border-box;
 }
 
-
 body {
   margin: 0;
   padding: 32px 16px;
-  background: #0f172a;
-  color: #e2e8f0;
+  background: var(--nen-trang);
+  color: var(--chu-chinh);
   font-family: "Segoe UI", Arial, Helvetica, sans-serif;
   line-height: 1.5;
 }
-
 
 .thu-vien {
   width: 100%;
@@ -31,32 +38,22 @@ body {
 
 .thu-vien header p {
   margin: 0;
-  color: #94a3b8;
+  color: var(--chu-phu);
   font-size: 0.95rem;
 }
-
 
 .luoi-anh {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
+  gap: var(--khoang-cach);
 }
-
 
 figure {
   margin: 0;
-  background: #1e293b;
-  border-radius: 10px;
+  background: var(--nen-khung);
+  border-radius: var(--bo-goc);
   overflow: hidden;
-  transition: transform 0.25s ease,
-              box-shadow 0.25s ease;
 }
-
-figure:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
-}
-
 
 figure img {
   display: block;
@@ -68,20 +65,5 @@ figure img {
 figcaption {
   padding: 10px 14px;
   font-size: 0.85rem;
-  color: #e2e8f0;
+  color: var(--chu-chinh);
 }
-
-@media (max-width: 768px) {
-  body {
-    padding: 24px 12px;
-  }
-
-  .thu-vien h1 {
-    font-size: 1.6rem;
-  }
-
-  .luoi-anh {
-    gap: 14px;
-  }
-}
-
