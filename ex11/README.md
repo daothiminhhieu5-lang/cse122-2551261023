@@ -28,7 +28,7 @@ ex11/
     ├── 4-fansipan.jpg
     ├── 5-mekong.jpg
     ├── 6-phong-nha.jpg
-    └── screenshot.png
+    └── screenshot.jpg
 ```
 
 ## Cách chạy

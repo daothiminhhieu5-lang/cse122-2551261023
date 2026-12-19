@@ -82,18 +82,7 @@ figure:hover img {
   transform: scale(1.06);
 }
 
-/* Tắt hiệu ứng nếu người dùng chọn giảm chuyển động */
-@media (prefers-reduced-motion: reduce) {
-  figure,
-  figure img {
-    transition: none;
-  }
 
-  figure:hover,
-  figure:hover img {
-    transform: none;
-  }
-}
 
 @media (max-width: 900px) {
   .luoi-anh {
