@@ -4,7 +4,7 @@ Trang hiển thị 6 danh thắng tiêu biểu của Việt Nam, mỗi ảnh đ�
 
 ## Ảnh giao diện
 
-![Giao diện thư viện ảnh Việt Nam](images/screenshot.png)
+![Giao diện thư viện ảnh Việt Nam](images/screenshot.jpg)
 
 ## Thông tin bài
 
