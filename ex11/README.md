@@ -2,6 +2,10 @@
 
 Trang hiển thị 6 danh thắng tiêu biểu của Việt Nam, mỗi ảnh đặt trong thẻ `<figure>` kèm chú thích `<figcaption>`, trên nền giao diện tối.
 
+## Ảnh giao diện
+
+![Giao diện thư viện ảnh Việt Nam](images/screenshot.png)
+
 ## Thông tin bài
 
 - Độ khó: Cơ bản
@@ -23,7 +27,8 @@ ex11/
     ├── 3-thac-ban-gioc.jpg
     ├── 4-fansipan.jpg
     ├── 5-mekong.jpg
-    └── 6-phong-nha.jpg
+    ├── 6-phong-nha.jpg
+    └── screenshot.png
 ```
 
 ## Cách chạy
@@ -39,6 +44,13 @@ python -m http.server 8000
 
 Sau đó mở `http://localhost:8000` trên trình duyệt.
 
-## Demo
+## Mã nguồn
 
 [Xem mã nguồn bài 11](https://github.com/daothiminhhieu5-lang/cse122-2551261023/tree/main/ex11)
+
+## Tác giả
+
+- Họ và tên: Đào Thị Minh Hiếu
+- Mã sinh viên: 2551261023
+- Lớp / Môn: <lâp trình web cơ bản> – CSE122, Đại học Thủy lợi
+- Email liên hệ: <daothiminhhieu5@gmail.com>
