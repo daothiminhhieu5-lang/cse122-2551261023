@@ -1,3 +1,4 @@
+/* ===== Biến màu & kích thước ===== */
 :root {
   --nen-trang: #0f172a;
   --nen-khung: #1e293b;
@@ -7,6 +8,7 @@
   --bo-goc: 10px;
 }
 
+/* ===== Thiết lập chung ===== */
 * {
   box-sizing: border-box;
 }
@@ -20,6 +22,7 @@ body {
   line-height: 1.5;
 }
 
+/* ===== Khung thư viện ===== */
 .thu-vien {
   width: 100%;
   max-width: 1000px;
@@ -42,11 +45,13 @@ body {
   font-size: 0.95rem;
 }
 
+/* ===== Lưới ảnh 3 cột x 2 hàng ===== */
 .luoi-anh {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: var(--khoang-cach);
 }
+
 
 figure {
   margin: 0;
@@ -65,5 +70,4 @@ figure img {
 figcaption {
   padding: 10px 14px;
   font-size: 0.85rem;
-  color: var(--chu-chinh);
 }
