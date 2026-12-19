@@ -63,3 +63,17 @@ figcaption {
   font-size: 0.85rem;
   color: #e2e8f0;
 }
+
+@media (max-width: 768px) {
+  body {
+    padding: 24px 12px;
+  }
+
+  .thu-vien h1 {
+    font-size: 1.6rem;
+  }
+
+  .luoi-anh {
+    gap: 14px;
+  }
+}
