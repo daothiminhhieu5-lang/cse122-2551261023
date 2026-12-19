@@ -26,7 +26,7 @@ Repository: https://github.com/daothiminhhieu5-lang/cse122-2551261023
 
 6. Screenshot / Demo
 Screenshot: Hình ảnh giao diện trang web.
-Demo: (https://github.com/daothiminhhieu5-lang/cse122-2551261023/tree/main/ex07)
+Demo: https://daothiminhhieu5-lang.github.io/cse122-2551261023/ex03/
 
 7. Project Structure
 index.html: Nội dung trang web.
