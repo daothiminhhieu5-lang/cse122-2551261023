@@ -53,16 +53,19 @@ body {
 }
 
 
+/* ===== Khung từng ảnh ===== */
 figure {
   margin: 0;
   background: var(--nen-khung);
   border-radius: var(--bo-goc);
   overflow: hidden;
-  transition: box-shadow 0.2s ease;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
+/* Hiệu ứng nổi lên khi rê chuột */
 figure:hover {
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+  transform: translateY(-8px);
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.5);
 }
 
 figure img {
@@ -71,9 +74,23 @@ figure img {
   height: 170px;
   object-fit: cover;
   background: var(--nen-khung);
+  transition: transform 0.4s ease;
 }
 
-figcaption {
-  padding: 10px 14px;
-  font-size: 0.85rem;
+/* Ảnh phóng nhẹ bên trong khung (khung vẫn cao 170px nhờ overflow: hidden) */
+figure:hover img {
+  transform: scale(1.06);
+}
+
+/* Tắt hiệu ứng nếu người dùng chọn giảm chuyển động */
+@media (prefers-reduced-motion: reduce) {
+  figure,
+  figure img {
+    transition: none;
+  }
+
+  figure:hover,
+  figure:hover img {
+    transform: none;
+  }
 }
