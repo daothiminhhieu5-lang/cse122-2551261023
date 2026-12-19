@@ -94,3 +94,54 @@ figure:hover img {
     transform: none;
   }
 }
+
+@media (max-width: 900px) {
+  .luoi-anh {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  body {
+    padding: 20px 12px;
+  }
+
+  .thu-vien h1 {
+    font-size: 1.5rem;
+  }
+
+  .thu-vien header p {
+    font-size: 0.85rem;
+  }
+
+  .luoi-anh {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+}
+
+
+/* ===== Thiết bị cảm ứng: không có chuột nên bỏ hiệu ứng rê chuột ===== */
+@media (hover: none) {
+  figure:hover {
+    transform: none;
+    box-shadow: none;
+  }
+
+  figure:hover img {
+    transform: none;
+  }
+}
+
+/* ===== Người dùng chọn giảm chuyển động ===== */
+@media (prefers-reduced-motion: reduce) {
+  figure,
+  figure img {
+    transition: none;
+  }
+
+  figure:hover,
+  figure:hover img {
+    transform: none;
+  }
+}
