@@ -1,0 +1,29 @@
+:root {
+  --bg-page: #f0f1f5;
+  --bg-card: #ffffff;
+  --bg-clock: #000000;
+  --color-greeting: #c62828;
+  --color-text: #1a1a1a;
+
+  --digit-size: 40px;
+  --colon-size: 20px;
+  --greeting-size: 3.5rem;
+  --border-radius: 20px;
+  --spacing: 16px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: var(--bg-page);
+  color: var(--color-text);
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
