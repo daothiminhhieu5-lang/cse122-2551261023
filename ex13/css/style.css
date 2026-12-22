@@ -55,3 +55,27 @@ body {
 .hai-cham.an {
   opacity: 0;
 }
+
+.loi-chao {
+  margin: 40px auto 16px;
+  padding: 24px;
+  max-width: 85%;
+  text-align: center;
+  background: var(--bg-card);
+  border-radius: var(--border-radius);
+}
+
+.loi-chao p {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: var(--greeting-size);
+  color: var(--color-greeting);
+}
+
+.chi-doc-man-hinh {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
