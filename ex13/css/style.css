@@ -99,3 +99,19 @@ body {
     --greeting-size: 1.7rem;
   }
 }
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-page: #14151a;
+    --color-text: #e6e6e6;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dong-ho .hai-cham {
+    transition: none;
+  }
+  .hai-cham.an {
+    opacity: 1;
+  }
+}
