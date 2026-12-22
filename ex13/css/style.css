@@ -27,3 +27,31 @@ body {
   color: var(--color-text);
   font-family: 'Segoe UI', Arial, sans-serif;
 }
+.trang {
+  width: min(100%, 760px);
+  padding: var(--spacing);
+}
+
+.dong-ho {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  padding: 40px var(--spacing);
+  background: var(--bg-clock);
+  border-radius: var(--border-radius);
+}
+
+.dong-ho img {
+  width: var(--digit-size);
+  height: auto;
+}
+
+.dong-ho .hai-cham {
+  width: var(--colon-size);
+  transition: opacity 0.1s;
+}
+
+.hai-cham.an {
+  opacity: 0;
+}
