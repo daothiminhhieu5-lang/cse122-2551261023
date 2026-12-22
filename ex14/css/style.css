@@ -18,3 +18,28 @@ body {
   background: var(--page-bg);
   color: var(--text-color);
 }
+
+.trang {
+  max-width: 1000px;
+  margin: 0 auto;
+  background: var(--page-bg);
+}
+
+header {
+  background: var(--dark-green);
+  color: var(--yellow);
+  text-align: center;
+  padding: 18px;
+}
+header h1 {
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+.dan-nhap {
+  margin: 0;
+  padding: 14px 24px;
+  color: var(--lead-text);
+  font-style: italic;
+  border-bottom: 1px solid var(--border-color);
+}
