@@ -118,12 +118,42 @@
     capNhat();
   }
 
+  function xoaHet() {
+    bieuThuc = '';
+    daTinh = false;
+    capNhat();
+  }
+
+  function xoaMotKyTu() {
+    bieuThuc = bieuThuc.slice(0, -1);
+    daTinh = false;
+    capNhat();
+  }
+
+  function bang() {
+    if (bieuThuc === '') return;
+    try {
+      const kq = String(tinh(bieuThuc));
+      phepTinhEl.textContent = bieuThuc + ' =';
+      ketQuaEl.textContent = kq;
+      bieuThuc = kq;
+      daTinh = true;
+    } catch {
+      phepTinhEl.textContent = bieuThuc + ' =';
+      ketQuaEl.textContent = 'Lỗi';
+      bieuThuc = '';
+      daTinh = false;
+    }
+  }
+
   banPhim.addEventListener('click', (e) => {
     const nut = e.target.closest('button');
     if (!nut) return;
 
-    const { phim } = nut.dataset;
+    const { phim, hanhDong } = nut.dataset;
     if (phim) themKyTu(phim);
+    else if (hanhDong === 'xoa') xoaHet();
+    else if (hanhDong === 'bang') bang();
   });
 
   capNhat();
