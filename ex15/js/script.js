@@ -3,6 +3,7 @@
   const ketQuaEl = document.querySelector('.ket-qua');
   const banPhim = document.querySelector('.ban-phim');
 
+  const nutNgoac = banPhim ? banPhim.querySelector('[data-hanh-dong="ngoac"]') : null;
   if (!phepTinhEl || !ketQuaEl || !banPhim) return;
 
   let bieuThuc = '';
@@ -76,8 +77,28 @@
     return Number(kq.toFixed(10));
   }
 
+  function ngoacTiepTheo() {
+    if (daTinh) return '';
+    const soMo = (bieuThuc.match(/\(/g) || []).length;
+    const soDong = (bieuThuc.match(/\)/g) || []).length;
+    const cuoi = bieuThuc.slice(-1);
+    const cuoiLaSo = /[\d)%]/.test(cuoi);
+    const sauToanTu = cuoi === '' || TOAN_TU.includes(cuoi) || cuoi === '(';
+    if (soMo > soDong && cuoiLaSo) return ')';
+    if (sauToanTu) return '(';
+    return '';
+  }
+
+  function capNhatNutNgoac() {
+    if (!nutNgoac) return;
+    const tiep = ngoacTiepTheo();
+    nutNgoac.textContent = tiep || '( )';
+    nutNgoac.setAttribute('aria-label', tiep ? 'Thêm dấu ' + tiep : 'Dấu ngoặc');
+  }
+
   function capNhat() {
     phepTinhEl.textContent = bieuThuc;
+    capNhatNutNgoac();
     if (bieuThuc === '') {
       ketQuaEl.textContent = '0';
       return;
@@ -118,6 +139,40 @@
     capNhat();
   }
 
+  function themNgoac(ky) {
+    const soMo = (bieuThuc.match(/\(/g) || []).length;
+    const soDong = (bieuThuc.match(/\)/g) || []).length;
+    const cuoi = bieuThuc.slice(-1);
+    const cuoiLaSo = /[\d)%]/.test(cuoi);
+    const sauToanTu = cuoi === '' || TOAN_TU.includes(cuoi) || cuoi === '(';
+
+    if (daTinh) {
+      if (ky === '(') {
+        bieuThuc = '';
+        daTinh = false;
+      } else {
+        return;
+      }
+    }
+
+    const mo = soMo > soDong;
+
+    if (ky === '(') {
+      if (!sauToanTu) return;
+      bieuThuc += '(';
+    } else if (ky === ')') {
+      if (!mo || !cuoiLaSo) return;
+      bieuThuc += ')';
+    } else if (mo && cuoiLaSo) {
+      bieuThuc += ')';
+    } else if (sauToanTu) {
+      bieuThuc += '(';
+    } else {
+      return;
+    }
+    capNhat();
+  }
+
   function xoaHet() {
     bieuThuc = '';
     daTinh = false;
@@ -138,11 +193,13 @@
       ketQuaEl.textContent = kq;
       bieuThuc = kq;
       daTinh = true;
+      capNhatNutNgoac();
     } catch {
       phepTinhEl.textContent = bieuThuc + ' =';
       ketQuaEl.textContent = 'Lỗi';
       bieuThuc = '';
       daTinh = false;
+      capNhatNutNgoac();
     }
   }
 
@@ -153,6 +210,7 @@
     const { phim, hanhDong } = nut.dataset;
     if (phim) themKyTu(phim);
     else if (hanhDong === 'xoa') xoaHet();
+    else if (hanhDong === 'ngoac') themNgoac();
     else if (hanhDong === 'bang') bang();
   });
 
