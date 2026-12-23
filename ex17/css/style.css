@@ -99,3 +99,39 @@ input.ok {
 .tb.ok {
   color: var(--green);
 }
+
+.thanh-cong {
+  margin: 4px 0 12px;
+  padding: 12px;
+  font-size: 14px;
+  text-align: center;
+  color: var(--green);
+  background: var(--bg-green);
+  border: 1px solid var(--green);
+  border-radius: 8px;
+}
+
+.thanh-cong[hidden] {
+  display: none;
+}
+
+button {
+  width: 100%;
+  margin-top: 8px;
+  padding: 14px;
+  font-size: 16px;
+  color: #ffffff;
+  background: var(--primary-color);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+button:hover {
+  opacity: 0.9;
+}
+
+button:focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 2px;
+}
