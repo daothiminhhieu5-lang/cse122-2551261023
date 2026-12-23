@@ -214,5 +214,29 @@
     else if (hanhDong === 'bang') bang();
   });
 
+  document.addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+
+    const k = e.key;
+    const doiToanTu = { '*': '×', '/': '÷', '-': '−' };
+
+    if (/^[0-9.]$/.test(k) || k === '+' || k === '%') {
+      themKyTu(k);
+    } else if (doiToanTu[k]) {
+      e.preventDefault();
+      themKyTu(doiToanTu[k]);
+    } else if (k === '(' || k === ')') {
+      themNgoac(k);
+    } else if (k === 'Enter' || k === '=') {
+      e.preventDefault();
+      bang();
+    } else if (k === 'Backspace') {
+      e.preventDefault();
+      xoaMotKyTu();
+    } else if (k === 'Escape' || k.toLowerCase() === 'c') {
+      xoaHet();
+    }
+  });
+
   capNhat();
 })();
