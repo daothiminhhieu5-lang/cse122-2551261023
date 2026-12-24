@@ -42,4 +42,10 @@
         return "";
     }
 
+    function kiemTraXacNhan(giaTri) {
+        if (giaTri === "") return "Vui lòng nhập lại mật khẩu";
+        if (giaTri !== matkhau.value) return "Mật khẩu xác nhận không khớp";
+        return "";
+    }
+
 })();
