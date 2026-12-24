@@ -163,3 +163,45 @@ li.done .ten-viec {
   text-decoration: line-through;
   color: var(--text-done);
 }
+
+.nut-xoa {
+  padding: 5px 12px;
+  font-size: 0.9rem;
+  color: var(--text-delete);
+  background: var(--bg-delete);
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.nut-xoa:focus-visible {
+    outline: 2px solid var(--purple);
+    outline-offset: 2px;
+}
+
+.rong {
+    padding: 14px 0;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    text-align: center;
+}
+
+.rong[hidden] {
+    display: none;
+}
+
+.chan-trang {
+  padding: 14px 24px;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  border-top: 1px solid var(--border-row);
+}
+
+.an-nhan {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
