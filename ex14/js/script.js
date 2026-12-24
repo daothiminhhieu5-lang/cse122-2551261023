@@ -37,4 +37,31 @@
       alt: 'Thạch nhũ bên trong động Phong Nha',
     },
   ];
-  })();
+
+  function hienThiKyQuan() {
+    const luoi = document.getElementById('luoi-ky-quan');
+    if (!luoi) return;
+
+    const frag = document.createDocumentFragment();
+
+    kyQuan.forEach((kq, index) => {
+      const the = document.createElement('article');
+      the.className = 'the';
+      the.setAttribute('role', 'listitem');
+
+      the.innerHTML = `
+        <img src="${kq.anh}" alt="${kq.alt}" width="400" height="150" loading="lazy" decoding="async" />
+        <div class="noi-dung">
+            <h2>${index + 1}. ${kq.ten}</h2>
+            <p>${kq.moTa}</p>
+        </div>
+    `;
+
+      frag.appendChild(the);
+    });
+
+    luoi.appendChild(frag);
+  }
+
+  hienThiKyQuan();
+})();
