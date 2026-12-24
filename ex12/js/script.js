@@ -4,6 +4,9 @@ const monthInput = document.getElementById("nhap-thang");
 const yearInput = document.getElementById("nhap-nam");
 const errorMessage = document.getElementById("thong-bao-loi");
 
+
+const weekdayFormatter = new Intl.DateTimeFormat("vi-VN", { weekday: "long" });
+
 function showGreeting() {
     const hour = new Date().getHours();
     let greeting;
@@ -12,5 +15,17 @@ function showGreeting() {
     else greeting = "Chào buổi tối!";
     document.getElementById("loi-chao").textContent = greeting;
 }
+
+function printCalendar(day, month, year) {
+    const date = new Date(year, month - 1, day);
+
+    document.querySelector(".nam").textContent = year;
+    document.querySelector(".thang").textContent = "Tháng " + month;
+    document.querySelector(".ngay").textContent = day;
+    document.querySelector(".thu").textContent = weekdayFormatter.format(date);
+}
+
+const today = new Date();
+printCalendar(today.getDate(), today.getMonth() + 1, today.getFullYear());
 
 showGreeting();
