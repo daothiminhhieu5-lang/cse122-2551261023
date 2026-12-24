@@ -61,3 +61,10 @@ h1 span {
   color: var(--color-primary);
 }
 
+.anh img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+}
+
