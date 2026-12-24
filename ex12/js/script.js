@@ -4,7 +4,6 @@ const monthInput = document.getElementById("nhap-thang");
 const yearInput = document.getElementById("nhap-nam");
 const errorMessage = document.getElementById("thong-bao-loi");
 
-
 const weekdayFormatter = new Intl.DateTimeFormat("vi-VN", { weekday: "long" });
 
 function showGreeting() {
@@ -19,13 +18,35 @@ function showGreeting() {
 function printCalendar(day, month, year) {
     const date = new Date(year, month - 1, day);
 
+    const isValidDate =
+        date.getFullYear() === year &&
+        date.getMonth() === month - 1 &&
+        date.getDate() === day;
+
+    if (!isValidDate) {
+        errorMessage.textContent = "Ngày không tồn tại, nhập lại!";
+        return;
+    }
+    errorMessage.textContent = "";
+
     document.querySelector(".nam").textContent = year;
     document.querySelector(".thang").textContent = "Tháng " + month;
     document.querySelector(".ngay").textContent = day;
     document.querySelector(".thu").textContent = weekdayFormatter.format(date);
 }
 
-const today = new Date();
-printCalendar(today.getDate(), today.getMonth() + 1, today.getFullYear());
+calendarForm.addEventListener("submit", function (event) {
+    event.preventDefault(); // chặn trang tải lại
+    printCalendar(
+        Number(dayInput.value),
+        Number(monthInput.value),
+        Number(yearInput.value)
+    );
+});
 
+const today = new Date();
+dayInput.value = today.getDate();
+monthInput.value = today.getMonth() + 1;
+yearInput.value = today.getFullYear();
+printCalendar(today.getDate(), today.getMonth() + 1, today.getFullYear());
 showGreeting();
