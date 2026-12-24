@@ -37,3 +37,4 @@
       alt: 'Thạch nhũ bên trong động Phong Nha',
     },
   ];
+  })();
