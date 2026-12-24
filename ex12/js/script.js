@@ -4,4 +4,13 @@ const monthInput = document.getElementById("nhap-thang");
 const yearInput = document.getElementById("nhap-nam");
 const errorMessage = document.getElementById("thong-bao-loi");
 
-const weekdayFormatter = new Intl.DateTimeFormat("vi-VN", { weekday: "long" });
+function showGreeting() {
+    const hour = new Date().getHours();
+    let greeting;
+    if (hour < 12) greeting = "Chào buổi sáng!";
+    else if (hour < 18) greeting = "Chào buổi chiều!";
+    else greeting = "Chào buổi tối!";
+    document.getElementById("loi-chao").textContent = greeting;
+}
+
+showGreeting();
