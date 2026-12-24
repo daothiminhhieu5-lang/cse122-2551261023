@@ -6,7 +6,7 @@ Trang giới thiệu 6 kỳ quan thiên nhiên Việt Nam dưới dạng lưới
 
 ## Ảnh giao diện
 
-![Giao diện trang 6 kỳ quan](images/page_illustration .png)
+![Giao diện trang 6 kỳ quan](images/page_illustration.png)
 
 ## Kiến thức chính
 
