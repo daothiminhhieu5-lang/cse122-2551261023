@@ -1,0 +1,20 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 40px 24px;
+  background-color: #ffffff;
+  color: #222222;
+  font-family: 'Times New Roman', Times, system-ui, 'Segoe UI', serif;
+}
+
+h1 {
+  margin: 0 0 16px;
+  font-size: 28px;
+  color: #c9a227;
+  text-shadow:
+    1px 1px 0 #ffffff,
+    2px 2px 4px rgba(0, 0, 0, 0.25);
+}
