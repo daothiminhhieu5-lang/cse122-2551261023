@@ -71,3 +71,30 @@ body.toi .cong-gat {
 body.toi .cong-gat::after {
     transform: translateX(32px);
 }
+
+.noi-dung {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.the {
+    background: var(--the);
+    border: 1px solid var(--vien);
+    border-radius: 10px;
+    padding: 18px 20px;
+    transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+.the h2 {
+    font-size: 18px;
+    color: var(--nhan);
+    margin-bottom: 8px;
+}
+
+.the p {
+    line-height: 1.6;
+    font-size: 15px;
+}
