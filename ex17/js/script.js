@@ -87,4 +87,39 @@
         thongBao.textContent = "";
     }
 
+    function xuLyNhap(input, hamKiemTra) {
+        anThongBao();
+        if (daGui || daCham[input.id]) {
+            hienThiKetQua(input, hamKiemTra);
+        } else {
+            datTrungTinh(input);
+        }
+    }
+
+    hoten.addEventListener("input", () => xuLyNhap(hoten, kiemTraHoTen));
+    email.addEventListener("input", () => xuLyNhap(email, kiemTraEmail));
+    matkhau.addEventListener("input", () => {
+        xuLyNhap(matkhau, kiemTraMatKhau);
+        if (daGui || daCham.xacnhan) {
+            hienThiKetQua(xacnhan, kiemTraXacNhan);
+        } else {
+            datTrungTinh(xacnhan);
+        }
+    });
+    xacnhan.addEventListener("input", () => xuLyNhap(xacnhan, kiemTraXacNhan));
+
+    const cacTruong = [
+        { input: hoten, kiemTra: kiemTraHoTen },
+        { input: email, kiemTra: kiemTraEmail },
+        { input: matkhau, kiemTra: kiemTraMatKhau },
+        { input: xacnhan, kiemTra: kiemTraXacNhan },
+    ];
+
+    cacTruong.forEach(({ input, kiemTra }) => {
+        input.addEventListener("blur", () => {
+            daCham[input.id] = true;
+            hienThiKetQua(input, kiemTra);
+        });
+    });
+
 })();
