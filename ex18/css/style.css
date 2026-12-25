@@ -68,3 +68,29 @@ h1 span {
   border-radius: var(--radius);
 }
 
+.hop-phu {
+  grid-column: 1 / -1;
+  border: 2px solid var(--color-green);
+  background: var(--color-green-bg);
+  border-radius: var(--radius);
+  padding: 16px 20px;
+  margin-top: 20px;
+}
+
+.hop-phu h2 {
+  font-size: 1.1rem;
+  font-style: italic;
+  color: var(--color-green);
+  margin-bottom: 8px;
+}
+
+.hop-phu ul {
+  columns: 2;
+  column-gap: 32px;
+  padding-left: 20px;
+}
+
+.hop-phu li {
+  break-inside: avoid;
+}
+
