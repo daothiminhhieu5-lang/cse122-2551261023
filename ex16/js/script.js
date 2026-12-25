@@ -40,5 +40,45 @@
     }
 
     let congViec = docDuLieu() || macDinh;
+    const taoPhanTu = (viec) => {
+        const li = document.createElement("li");
+        li.dataset.id = viec.id;
+        if (viec.done) li.classList.add("done");
 
+        const oKiem = document.createElement("span");
+        oKiem.className = "o-kiem";
+        oKiem.setAttribute("role", "checkbox");
+        oKiem.setAttribute("tabindex", "0");
+        oKiem.setAttribute("aria-checked", String(viec.done));
+        oKiem.setAttribute("aria-label", "Hoàn thành: " + viec.ten);
+
+        const tenViec = document.createElement("span");
+        tenViec.className = "ten-viec";
+        tenViec.textContent = viec.ten;
+
+        const nutXoa = document.createElement("button");
+        nutXoa.className = "nut-xoa";
+        nutXoa.type = "button";
+        nutXoa.textContent = "Xoá";
+        nutXoa.setAttribute("aria-label", "Xoá: " + viec.ten);
+
+        li.append(oKiem, tenViec, nutXoa);
+        return li;
+    };
+
+    function capNhatGiaoDien() {
+        const conLai = congViec.filter((v) => !v.done).length;
+        chanTrang.textContent = "Còn " + conLai + " việc chưa hoàn thành";
+        if (thongBaoRong) thongBaoRong.hidden = congViec.length > 0;
+    }
+
+    function render() {
+        const frag = document.createDocumentFragment();
+        congViec.forEach((viec) => frag.appendChild(taoPhanTu(viec)));
+        danhSach.innerHTML = "";
+        danhSach.appendChild(frag);
+        capNhatGiaoDien();
+    }
+
+    render();
 })();
