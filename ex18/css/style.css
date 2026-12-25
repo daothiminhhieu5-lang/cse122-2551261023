@@ -94,3 +94,13 @@ h1 span {
   break-inside: avoid;
 }
 
+@media (max-width: 700px) {
+  .cot-bai {
+    grid-template-columns: 1fr;
+  }
+
+  .hop-phu ul {
+    columns: 1;
+  }
+}
+
