@@ -40,3 +40,34 @@ body {
 .thanh-dau h1 {
     font-size: 28px;
 }
+
+.cong-gat {
+    position: relative;
+    width: 64px;
+    height: 32px;
+    border: none;
+    border-radius: 999px;
+    background: var(--vien);
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.cong-gat::after {
+    content: "";
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #ffffff;
+    transition: transform 0.3s ease;
+}
+
+body.toi .cong-gat {
+    background: var(--nhan);
+}
+
+body.toi .cong-gat::after {
+    transform: translateX(32px);
+}
