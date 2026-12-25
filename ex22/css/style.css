@@ -28,3 +28,15 @@ body {
     padding: 24px;
     transition: background 0.3s ease, color 0.3s ease;
 }
+
+.thanh-dau {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 900px;
+    margin: 0 auto 24px;
+}
+
+.thanh-dau h1 {
+    font-size: 28px;
+}
