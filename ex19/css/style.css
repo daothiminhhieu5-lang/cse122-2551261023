@@ -19,6 +19,15 @@ body {
   margin: 0 auto;
 }
 
+.bai-viet img {
+  display: block;
+  grid-row: 1 / span 2;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
 h1 {
   margin: 0 0 16px;
   font-size: 28px;
