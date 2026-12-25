@@ -80,5 +80,37 @@
         capNhatGiaoDien();
     }
 
+    const timViec = (id) => congViec.find((v) => v.id === id);
+
+    function datTrangThaiLoi(coLoi) {
+        oNhap.classList.toggle("loi", coLoi);
+        oNhap.setAttribute("aria-invalid", String(coLoi));
+    }
+
+    form.addEventListener("submit", (e) => {
+        e.preventDefault();
+
+        const ten = oNhap.value.trim();
+        if (ten === "") {
+            datTrangThaiLoi(true);
+            oNhap.focus();
+            return;
+        }
+        datTrangThaiLoi(false);
+
+        const viec = { id: Date.now(), ten: ten, done: false };
+        congViec.push(viec);
+        danhSach.appendChild(taoPhanTu(viec));
+        luuDuLieu();
+        capNhatGiaoDien();
+
+        oNhap.value = "";
+        oNhap.focus();
+    });
+
+    oNhap.addEventListener("input", () => {
+        if (oNhap.value.trim() !== "") datTrangThaiLoi(false);
+    });
+
     render();
 })();
