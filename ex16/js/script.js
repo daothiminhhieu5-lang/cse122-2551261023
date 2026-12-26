@@ -40,6 +40,7 @@
     }
 
     let congViec = docDuLieu() || macDinh;
+
     const taoPhanTu = (viec) => {
         const li = document.createElement("li");
         li.dataset.id = viec.id;
@@ -149,6 +150,16 @@
         } else {
             doiTrangThai(li);
         }
+    });
+
+    danhSach.addEventListener("keydown", (e) => {
+        if (e.key !== "Enter" && e.key !== " ") return;
+        const oKiem = e.target.closest(".o-kiem");
+        if (!oKiem) return;
+        e.preventDefault();
+
+        const li = oKiem.closest("li");
+        if (li) doiTrangThai(li);
     });
 
     render();
