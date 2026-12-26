@@ -98,3 +98,19 @@ body.toi .cong-gat::after {
     line-height: 1.6;
     font-size: 15px;
 }
+
+code {
+    background: var(--nen);
+    border: 1px solid var(--vien);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-family: Consolas, monospace;
+    transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+.chan-trang {
+    max-width: 900px;
+    margin: 24px auto 0;
+    font-size: 14px;
+    opacity: 0.8;
+}
