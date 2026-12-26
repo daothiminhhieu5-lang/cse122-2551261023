@@ -16,7 +16,7 @@ Không cần cài đặt thư viện hay công cụ build. Để chạy trang v�
 2. Cài đặt extension **Live Server** (tác giả: _Ritwick Dey_) từ mục Extensions (`Ctrl + Shift + X`).
 
 ```text
-ex16/
+ex17/
 ├── index.html
 ├── README.md
 ├── css/
