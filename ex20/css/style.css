@@ -121,3 +121,48 @@ main {
     filter 0.5s ease,
     transform 0.5s ease;
 }
+
+.anh[data-effect='gray'] {
+  --fx-gray: 1;
+}
+.anh[data-effect='xray'] {
+  --fx-gray: 1;
+  --fx-invert: 1;
+}
+.anh[data-effect='invert'] {
+  --fx-invert: 1;
+}
+.anh[data-effect='fliph'] {
+  transform: scaleX(-1);
+}
+.anh[data-effect='flipv'] {
+  transform: scaleY(-1);
+}
+.anh[data-effect='glow'] {
+  --fx-shadow-1: 0 0 14px var(--color-glow);
+}
+.anh[data-effect='shadow'] {
+  --fx-shadow-1: 4px 4px 4px var(--color-shadow);
+}
+.anh[data-effect='bold-shadow'] {
+  --fx-shadow-1: 3px 3px 0 var(--color-shadow);
+  --fx-shadow-2: 6px 6px 0 var(--color-shadow);
+}
+.anh[data-effect='dropshadow'] {
+  --fx-shadow-1: 0 10px 12px var(--color-shadow);
+}
+.anh[data-effect='blur'] {
+  --fx-blur: 3px;
+}
+.anh[data-effect='wave'] {
+  filter: url(#song);
+  transform: skewX(6deg);
+}
+.anh[data-effect='mask'] {
+  /* mask: increase contrast and darken to create mask effect */
+  --fx-contrast: 1.8;
+  --fx-brightness: 0.85;
+}
+.anh[data-effect='alpha'] {
+  --fx-alpha: 0.4;
+}
