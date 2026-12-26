@@ -57,3 +57,9 @@ Không cần cài đặt thư viện hay công cụ build. Để chạy trang v�
 
 - `Diendien.jpg`: [trucvufarm.com.vn](https://trucvufarm.com.vn/wp-content/uploads/2025/10/hat-giong-bong-dien-dien-mien-tay-sesbania-aculata-1-jpg-201812022234517A0DizDnkw.jpg)
 
+## Tác giả
+
+- Họ và tên: Đào Thị Minh Hiếu
+- Mã sinh viên: 2551261023
+- GitHub: [daothiminhhieu5-lang](https://github.com/daothiminhhieu5-lang)
+- Lớp / Môn: Lập trình web cơ bản – CSE122, Đại học Thủy lợi
