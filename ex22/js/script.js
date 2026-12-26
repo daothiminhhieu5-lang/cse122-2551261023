@@ -8,3 +8,7 @@ function apDungGiaoDien(laToi) {
         ? "Đây là giao diện ở chế độ TỐI (đang bật)."
         : "Đây là giao diện ở chế độ SÁNG (đang bật).";
 }
+
+const daLuu = localStorage.getItem("giaoDien");
+const maySuDungToi = window.matchMedia("(prefers-color-scheme: dark)").matches;
+apDungGiaoDien(daLuu ? daLuu === "toi" : maySuDungToi);
