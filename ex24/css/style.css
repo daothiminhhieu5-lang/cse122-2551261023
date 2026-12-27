@@ -73,3 +73,22 @@ body {
     transform 0.25s ease,
     box-shadow 0.25s ease;
 }
+
+.badge {
+  background: var(--color-badge-bg);
+  color: var(--color-badge-text);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 999px;
+}
+
+.plan-name {
+  font-size: 1.1rem;
+  margin-top: 12px;
+}
+
+.plan:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-hot);
+}
