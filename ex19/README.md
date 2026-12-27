@@ -4,6 +4,10 @@
 
 Trang bài viết giới thiệu về vẻ đẹp đồi cát Mũi Né, khí hậu Phan Thiết và bờ biển Hòn Rơm (Bình Thuận) với hình ảnh minh họa và bố cục nội dung rõ ràng.
 
+## Minh họa
+
+![Ảnh minh họa](images/page_illustration.png)
+
 ## Kỹ thuật đã dùng
 
 - **CSS Grid (`.bai-viet`, `grid-template-columns: 300px 1fr`, `gap: 28px`)**: Đặt ảnh đồi cát bên trái (cột 300px) và tiêu đề cùng khung nội dung bên phải.
@@ -19,3 +23,44 @@ Không cần cài đặt thư viện hay công cụ build. Để chạy trang v�
 
 1. Mở thư mục bài tập bằng Visual Studio Code.
 2. Cài đặt extension **Live Server** (tác giả: _Ritwick Dey_) từ mục Extensions (`Ctrl + Shift + X`).
+
+## cau truc thu muc
+```text
+ex19/
+├── index.html
+├── README.md
+├── css/
+│   └── style.css
+└── images/
+    ├── muine.jpg
+    └── page_illustration .png
+```
+
+## Cách sử dụng
+
+- **Chạy bằng Live Server (khuyên dùng):** Mở `index.html`, nhấn **Go Live** ở góc dưới bên phải VS Code hoặc chuột phải vào file và chọn **Open with Live Server**.
+- **Chạy bằng web server cục bộ (cần Python 3):** Chạy lệnh sau tại thư mục gốc repository:
+
+  ```bash
+  python -m http.server 8000
+  # mở http://localhost:8000/ex19/
+  ```
+
+- **Mở trực tiếp:** Mở `index.html` bằng trình duyệt để xem trang bài viết.
+
+## Tệp chính
+
+- `index.html`: cấu trúc bài viết và hình ảnh minh họa đồi cát Mũi Né.
+- `css/style.css`: giao diện, bố cục trang và định dạng văn bản.
+- `images/muine.jpg`: hình ảnh minh họa đồi cát Mũi Né.
+
+## Nguồn ảnh
+
+- `muine.jpg`: [kkday.com](https://www.kkday.com/vi/blog/wp-content/uploads/0sm6ao7xebt1693753714201.jpg)
+
+## Tác giả
+
+- Họ và tên: Đào Thị Minh Hiếu
+- Mã sinh viên: 2551261023
+- GitHub: [daothiminhhieu5-lang](https://github.com/daothiminhhieu5-lang)
+- Lớp / Môn: Lập trình web cơ bản – CSE122, Đại học Thủy lợi
