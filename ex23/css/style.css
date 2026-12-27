@@ -69,3 +69,36 @@ body {
 .o-anh:focus-within img {
   transform: scale(1.12);
 }
+
+.lop-phu {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 10px 14px;
+  color: var(--color-caption);
+  background: linear-gradient(
+    to bottom,
+    var(--color-overlay-start),
+    var(--color-overlay-end)
+  );
+}
+
+.lop-phu strong {
+  display: block;
+  font-size: 0.95rem;
+}
+
+.lop-phu span {
+  display: block;
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  font-size: 0.8rem;
+  transition:
+    max-height var(--transition),
+    opacity var(--transition);
+}
+
+.o-anh:hover .lop-phu span {
+  max-height: 3em;
+  opacity: 1;
+}
