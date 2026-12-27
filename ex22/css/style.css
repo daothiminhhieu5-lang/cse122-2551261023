@@ -126,3 +126,9 @@ code {
         padding: 16px;
     }
 }
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+    }
+}
