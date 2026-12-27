@@ -25,3 +25,51 @@ Không cần cài đặt thư viện hay công cụ build. Để chạy trang v�
 
 1. Mở thư mục bài tập bằng Visual Studio Code.
 2. Cài đặt extension **Live Server** (tác giả: _Ritwick Dey_) từ mục Extensions (`Ctrl + Shift + X`).
+
+
+## cau truc thu muc
+```text
+ex21/
+├── index.html
+├── README.md
+├── css/
+│   └── style.css
+└── images/
+    ├── LogoTT.jpg
+    ├── Nen_banner.jpg
+    ├── Qcao01.gif
+    ├── Qcao02.gif
+    └── page_illustration .png
+```
+
+## Cách sử dụng
+
+- **Chạy bằng Live Server (khuyên dùng):** Mở `index.html`, nhấn **Go Live** ở góc dưới bên phải VS Code hoặc chuột phải vào file và chọn **Open with Live Server**.
+- **Chạy bằng web server cục bộ (cần Python 3):** Chạy lệnh sau tại thư mục gốc repository:
+
+  ```bash
+  python -m http.server 8000
+  # mở http://localhost:8000/ex21/
+  ```
+
+- **Mở trực tiếp:** Mở `index.html` bằng trình duyệt để xem trang.
+
+## Tệp chính
+
+- `index.html`: cấu trúc trang hệ thống bài tập Lập trình Web.
+- `css/style.css`: định dạng giao diện và bố cục trang.
+- `images/`: chứa logo (`LogoTT.gif`), nền banner (`Nen_banner.jpg`) và ảnh quảng cáo (`Qcao01.gif`, `Qcao02.gif`).
+
+## Nguồn ảnh
+
+- `images/LogoTT.gif`: [Flaticon Animated Icons](https://cdn-icons-gif.flaticon.com/14447/14447657.gif)
+- `images/Nen_banner.jpg`: [iStock](https://media.istockphoto.com/id/1395283934/vector/seamless-background-pattern-from-geometric-shapes-the-pattern-is-evenly-filled-with-black.jpg)
+- `images/Qcao01.gif`: [Kraft GIF](https://vptaylo.wordpress.com/wp-content/uploads/2014/11/kraft-gif.gif)
+- `images/Qcao02.gif`: [Neiman Marcus GIF](https://mailbakery.s3.amazonaws.com/wp-content/uploads/2015/06/26160320/neiman_marcus.gif)
+
+## Tác giả
+
+- Họ và tên: Đào Thị Minh Hiếu
+- Mã sinh viên: 2551261023
+- GitHub: [daothiminhhieu5-lang](https://github.com/daothiminhhieu5-lang)
+- Lớp / Môn: Lập trình web cơ bản – CSE122, Đại học Thủy lợi
