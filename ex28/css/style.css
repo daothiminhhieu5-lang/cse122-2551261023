@@ -37,3 +37,12 @@ h1.fg-primary {
 figcaption h5 {
   margin-bottom: 0.25rem;
 }
+
+.nav-pills .nav-link {
+  color: var(--text);
+  border-radius: 999px;
+}
+.nav-pills .nav-link.active {
+  background: var(--accent);
+  color: var(--on-accent);
+}
