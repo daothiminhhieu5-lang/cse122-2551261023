@@ -29,3 +29,11 @@ h1.fg-primary {
   height: 360px;
   object-fit: cover;
 }
+
+.carousel-item > figcaption {
+  max-width: calc(100% - 2rem);
+}
+
+figcaption h5 {
+  margin-bottom: 0.25rem;
+}
