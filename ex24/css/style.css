@@ -118,3 +118,34 @@ body {
   font-size: 0.9rem;
   margin-bottom: 24px;
 }
+
+.btn {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  background: var(--color-btn-bg);
+  color: var(--color-text);
+  font-weight: 700;
+  text-decoration: none;
+  transition: filter 0.2s;
+}
+
+.btn:hover {
+  filter: brightness(0.95);
+}
+
+.btn-primary {
+  background: var(--color-primary);
+  color: var(--color-primary-text);
+}
+
+.plan.hot {
+  border: 2px solid var(--color-primary);
+  transform: translateY(-10px);
+  box-shadow: var(--shadow-hot);
+}
+
+.plan.hot:hover {
+  transform: translateY(-16px);
+}
