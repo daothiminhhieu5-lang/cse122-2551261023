@@ -1,7 +1,7 @@
 # Giải thích code cho người mới
 
 ## 1. Ba loại tệp
-- **HTML** (các tệp `.html` ở thư mục gốc): khung trang, giống bộ xương. Trong đó có các ô trống như `<div id="list">` chờ JavaScript đổ dữ liệu vào.
+- **HTML** (`index.html`, `pages/`): khung trang, giống bộ xương. Trong đó có các ô trống như `<div id="list">` chờ JavaScript đổ dữ liệu vào.
 - **CSS** (`css/`): màu sắc, khoảng cách, bố cục. `responsive.css` chỉ có tác dụng khi màn hình hẹp (`@media (max-width: ...)`).
 - **JavaScript** (`js/`): làm trang "sống": đọc dữ liệu, bấm nút, vẽ hình.
 
@@ -51,18 +51,3 @@ Hàm `crud(cfg)` dùng cho 6 bảng: bài giảng, thí nghiệm, bài tập, đ
 4. Thêm một câu hỏi trong `seed.js`, rồi khôi phục dữ liệu mẫu.
 5. Thêm ô "Ghi chú" vào form chương: thêm một dòng vào `fields` trong `manage.js`.
 6. Thêm thanh trượt "g" cho con lắc đơn (khó hơn).
-
-## 9. Phần thu hút người học (modules/fun.js)
-- **Bắn trúng đích:** chọn số ngẫu nhiên làm khoảng cách. Khi bóng chạm đất, tính tầm xa `L = v²·sin(2a)/g`, lấy tầm xa trừ khoảng cách đích. Lệch không quá 3 m là trúng.
-- **Huy hiệu:** lưu danh sách mã huy hiệu trong LocalStorage; đã có rồi thì không trao lại.
-- **Chuỗi ngày:** so ngày học gần nhất với hôm qua. Đúng hôm qua thì cộng 1, không thì về 1.
-- **Pháo giấy:** tạo 60 thẻ nhỏ, CSS `@keyframes fall` cho chúng rơi, 3 giây sau xoá.
-
-## 10. Giải từng bước và lộ trình (modules/path.js)
-- `PROBLEMS`: mỗi bài có nhiều bước `[câu hỏi, đáp số, gợi ý]`. Chỉ khi đúng bước trước mới hiện bước sau.
-- XP = số bước đã đúng × 10.
-- Lộ trình: xếp bài theo chương rồi theo thứ tự; bài chưa học đầu tiên là "Học tiếp".
-- Chứng nhận hiện khi học hết; `window.print()` mở hộp thoại in, CSS `@media print` chỉ in khung chứng nhận.
-
-## 11. Trợ lý học tập (modules/assistant.js)
-Không phải AI thật: câu hỏi được bỏ dấu, so với từ khoá trong `KB`, chủ đề nhiều điểm nhất được chọn. Không khớp thì báo "chưa đủ dữ liệu". Phân tích ôn tập: đếm câu sai trong đề theo chương.

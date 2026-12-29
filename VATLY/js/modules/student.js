@@ -6,61 +6,31 @@
 
   /* ---------- Học bài ---------- */
   if (page === "lesson") {
-    var REAL = {
-      fbd: "Đẩy tủ trên sàn: phải đẩy mạnh hơn lực ma sát thì tủ mới nhanh dần.",
-      projectile: "Cú ném bóng rổ: chọn đúng góc và lực tay thì bóng đi theo đường cong vào rổ.",
-      pendulum: "Đồng hồ quả lắc: chỉnh chiều dài con lắc để đồng hồ chạy nhanh hay chậm.",
-      circuit: "Dây đèn trang trí mắc nối tiếp: một bóng đứt thì cả dây tắt.",
-      refraction: "Ống hút trong cốc nước trông như bị gãy vì ánh sáng đổi hướng."
-    };
+    var sim;
     App.loadInto($("#content"), function () {
-      return App.gate.load().then(function (res) {
-        var items = App.gate.status(res);
-        if (!items.length) { $("#content").innerHTML = App.empty("Chưa có bài giảng được xuất bản."); return; }
-        var want = Number(new URLSearchParams(location.search).get("lesson"));
-        var item = items.find(function (it) { return it.lesson.id === want && it.unlocked; }) ||
-          items.find(function (it) { return it.unlocked && !it.done; }) || items[0];
-        var index = items.indexOf(item), l = item.lesson, tab = "read";
-        var TABS = [["read", "📖 Bài giảng"], ["lab", "🧪 Thí nghiệm"], ["cards", "🗂️ Flashcard"], ["quiz", "✏️ Bài tập"]];
-        $("#content").innerHTML = '<div class="banner"><span>Bài ' + (index + 1) + "/" + items.length + "</span><h1>" + esc(l.title) + "</h1></div>" +
-          '<div class="tabs" role="tablist">' + TABS.map(function (t) { return '<button type="button" role="tab" data-tab="' + t[0] + '">' + t[1] + "</button>"; }).join("") + "</div>" +
-          '<article class="card" data-panel="read"><p class="pre">' + esc(l.content) + "</p><p>" + (REAL[l.sim] ? "🌍 Trong đời thực: " + esc(REAL[l.sim]) : "") + '</p><button type="button" class="btn" id="mark"></button></article>' +
-          '<div data-panel="lab"><div class="card" id="predict"></div><div class="card" id="stage"></div></div><div id="flow" data-panel="flow"></div><div id="review" data-panel="review"></div><div id="note" class="state"></div>';
-
-        function show(name) {
-          tab = name;
-          var isFlow = name === "cards" || name === "quiz";
-          var message = "";
-          var review = name === "cards" && item.read && item.cardsDone && item.deck.length > 0; /* ôn xong vẫn xem lại được, kể cả thẻ mới */
-          if (review) App.gate.deck($("#review"), item.deck);
-          if (name === "cards" && item.read && !item.deck.length) message = "Bài này chưa có flashcard.";
-          if (name === "quiz" && (!item.read || !item.cardsDone)) message = "🔒 Đọc bài và ôn flashcard trước rồi mới làm bài tập.";
-          $$("[data-tab]").forEach(function (b) { b.setAttribute("aria-selected", b.dataset.tab === name); });
-          $$("[data-panel]").forEach(function (p) { p.hidden = p.dataset.panel === "flow" ? !isFlow || !!message || review : p.dataset.panel === "review" ? !review : p.dataset.panel !== name; });
-          $("#note").hidden = !message; $("#note").textContent = message;
-          $("#wave-box").hidden = !(name === "lab" && l.sim === "refraction");
+      return Promise.all([API.list("lessons"), API.list("learned"), API.list("chapters")]).then(function (res) {
+        var lessons = res[0].filter(function (l) { return l.status === "published"; });
+        var learned = res[1].filter(function (x) { return x.studentId === me; }).map(function (x) { return x.lessonId; });
+        if (!lessons.length) { $("#content").innerHTML = App.empty("Chưa có bài giảng được xuất bản."); return; }
+        $("#content").innerHTML = '<label>Chọn bài<select id="pick"></select></label><article class="card"><h2 id="title"></h2><p id="text" class="pre"></p><button type="button" class="btn" id="mark"></button></article><div class="card" id="stage"></div>';
+        lessons.forEach(function (l) {
+          var ch = res[2].find(function (c) { return c.id === l.chapterId; });
+          $("#pick").add(new Option((ch ? ch.title + " · " : "") + l.title, l.id));
+        });
+        function open() {
+          var l = lessons.find(function (x) { return x.id === Number($("#pick").value); });
+          $("#title").textContent = l.title; $("#text").textContent = l.content;
+          var done = learned.indexOf(l.id) > -1;
+          $("#mark").disabled = done; $("#mark").textContent = done ? "✓ Đã học" : "Đánh dấu đã học";
+          $("#mark").onclick = function () {
+            this.disabled = true;
+            API.create("learned", { studentId: me, lessonId: l.id }).then(function () { learned.push(l.id); App.toast("Đã lưu tiến độ."); open(); });
+          };
+          if (sim) sim.stop();
+          sim = null;
+          if (l.sim === "fbd") FBD.mount($("#stage")); else sim = Sim.mount($("#stage"), l.sim);
         }
-        function draw() {
-          $("#mark").disabled = item.read; $("#mark").textContent = item.read ? "✓ Đã đọc" : "Đánh dấu đã học";
-          App.gate.flow($("#flow"), item, items[index + 1], refresh);
-        }
-        function refresh() {
-          return App.gate.load().then(function (r) {
-            var hadCards = item.cardsDone, wasRead = item.read;
-            items = App.gate.status(r); item = items[index]; draw();
-            show(!wasRead && item.read && !item.cardsDone ? "cards" : !hadCards && item.cardsDone ? "quiz" : tab);
-          });
-        }
-        $$("[data-tab]").forEach(function (b) { b.onclick = function () { show(b.dataset.tab); }; });
-        $("#mark").onclick = function () {
-          this.disabled = true;
-          API.create("learned", { studentId: me, lessonId: l.id }).then(function () { App.toast("Đã lưu tiến độ."); refresh(); });
-        };
-        if (l.sim === "fbd") FBD.mount($("#stage")); else Sim.mount($("#stage"), l.sim);
-        if (App.predict) App.predict($("#predict"), l.sim, $("#stage"));
-        $("#predict").hidden = !$("#predict").innerHTML;
-        draw(); show("read");
-        App.mascot("Chào bạn! Đọc bài giảng trước, rồi mình cùng làm thí nghiệm nhé.");
+        $("#pick").onchange = open; open();
       });
     });
 
@@ -70,14 +40,14 @@
     var cv = $("#wave"), c = cv.getContext("2d");
     function drawStep() {
       var i = Number($("#angle").value) * Math.PI / 180, r = Math.asin(Math.sin(i) / 1.5), L = 140;
-      c.fillStyle = "#0b3b8c"; c.fillRect(0, 0, 700, 300);
+      c.clearRect(0, 0, 700, 300);
       function seg(x1, y1, x2, y2, col) { c.strokeStyle = col; c.lineWidth = 3; c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke(); }
       if (step < 4) {
-        c.fillStyle = "rgba(56,130,246,.35)"; c.fillRect(0, 150, 700, 150);
-        seg(350 - L * Math.sin(i), 150 - L * Math.cos(i), 350, 150, "#ff5d8f");
-        if (step >= 1) { c.setLineDash([6, 6]); seg(350, 10, 350, 290, "#aab3dc"); c.setLineDash([]); }
-        if (step >= 2) seg(350, 150, 350 + L * Math.sin(i), 150 - L * Math.cos(i), "#ffd166");
-        if (step >= 3) seg(350, 150, 350 + L * Math.sin(r), 150 + L * Math.cos(r), "#8be9fd");
+        c.fillStyle = "#dbeafe"; c.fillRect(0, 150, 700, 150);
+        seg(350 - L * Math.sin(i), 150 - L * Math.cos(i), 350, 150, "#dc2626");
+        if (step >= 1) { c.setLineDash([6, 6]); seg(350, 10, 350, 290, "#64748b"); c.setLineDash([]); }
+        if (step >= 2) seg(350, 150, 350 + L * Math.sin(i), 150 - L * Math.cos(i), "#f59e0b");
+        if (step >= 3) seg(350, 150, 350 + L * Math.sin(r), 150 + L * Math.cos(r), "#2563eb");
       } else {
         var gap = 40 + Number($("#angle").value); /* thanh trượt đổi khoảng cách hai nguồn */
         for (var x = 0; x < 700; x += 4) for (var y = 0; y < 300; y += 4) {
@@ -131,8 +101,6 @@
         sims = rows.filter(function (s) { return s.status === "active"; });
         if (!sims.length) { $("#stage").innerHTML = App.empty("Chưa có thí nghiệm."); $("#save").disabled = true; return; }
         sims.forEach(function (s) { $("#pick").add(new Option(s.title, s.id)); });
-        var wanted = sims.find(function (s) { return s.type === new URLSearchParams(location.search).get("sim"); });
-        if (wanted) $("#pick").value = wanted.id;
         $("#pick").onchange = open; open();
       });
     });
@@ -152,17 +120,15 @@
   if (page === "practice") {
     var list = function () {
       return App.loadInto($("#exercises"), function () {
-        return App.gate.load().then(function (all) {
-          var res = [all[2], all[3]];
-          var ready = App.gate.status(all).filter(function (it) { return it.unlocked && it.read && it.cardsDone; }).map(function (it) { return it.lesson.id; });
-          var rows = res[0].filter(function (a) { return a.status === "active" && ready.indexOf(a.lessonId) > -1; });
+        return Promise.all([API.list("assignments"), API.list("submissions")]).then(function (res) {
+          var rows = res[0].filter(function (a) { return a.status === "active"; });
           $("#exercises").innerHTML = rows.length ? rows.map(function (a) {
             var sub = res[1].filter(function (s) { return s.studentId === me && s.kind === "assignment" && s.refId === a.id; }).pop();
             return '<form class="card" data-id="' + a.id + '" novalidate><h3>' + esc(a.title) + "</h3><p>" + App.badge(a.difficulty) + " Hạn: " + esc(a.due) + " " + (sub ? App.badge(sub.status) + (sub.score != null ? " Điểm: " + sub.score : "") : "") +
               "</p><p>" + esc(a.prompt) + "</p><label>Đáp số (" + esc(a.unit) + ')<input name="answer" inputmode="decimal" autocomplete="off"></label><p class="form-error" role="alert"></p><button class="btn">Nộp bài</button>' +
               (sub ? '<details><summary>Lời giải từng bước</summary><ol>' + (a.steps || []).map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("") + "</ol></details>" : "") +
               (sub && sub.feedback ? "<p><b>Nhận xét:</b> " + esc(sub.feedback) + "</p>" : "") + "</form>";
-          }).join("") : '<p class="state">🔒 Chưa có bài tập nào được mở. Hãy <a href="lesson-view.html">đọc bài và ôn flashcard</a> trước.</p>';
+          }).join("") : App.empty("Không có bài tập đang mở.");
           $$("#exercises form").forEach(function (f) {
             f.onsubmit = function (e) {
               e.preventDefault();
@@ -186,10 +152,6 @@
     $("#card-next").onclick = function () { k = (k + 1) % CARDS.length; back = false; card(); };
     $("#card-prev").onclick = function () { k = (k + CARDS.length - 1) % CARDS.length; back = false; card(); };
     card();
-    API.list("flashcards").then(function (rows) { /* thêm thẻ của giảng viên */
-      rows.filter(function (c) { return c.status === "active"; }).forEach(function (c) { CARDS.push([c.front, c.back]); });
-      card();
-    }).catch(function () { App.toast("Không tải được thẻ của giảng viên.", "error"); });
 
     API.list("questions").then(function (qs) {
       qs = qs.filter(function (q) { return q.status === "active"; });
@@ -198,10 +160,7 @@
         var q = qs[Math.floor(Math.random() * qs.length)];
         $("#quiz").innerHTML = "<p><b>" + esc(q.text) + "</b></p>" + q.options.map(function (o, i) { return '<button type="button" class="chip" data-i="' + i + '">' + esc(o) + "</button> "; }).join("") + '<p role="status" id="quiz-result"></p><button type="button" class="btn ghost" id="quiz-next">Câu khác</button>';
         $$("#quiz [data-i]").forEach(function (b) {
-          b.onclick = function () { if (Number(b.dataset.i) === q.answer) { App.confetti(); App.award("quiz"); }
-            else if (App.mistake) App.mistake({ id: "q" + q.id, text: q.text, options: q.options, answer: q.answer, explain: q.explain });
-            App.mascot(Number(b.dataset.i) === q.answer ? "Chuẩn luôn! 🚀" : "Chưa đúng, đọc giải thích bên dưới nhé.");
-            $("#quiz-result").textContent = (Number(b.dataset.i) === q.answer ? "✓ Đúng. " : "✗ Chưa đúng. ") + q.explain; };
+          b.onclick = function () { $("#quiz-result").textContent = (Number(b.dataset.i) === q.answer ? "✓ Đúng. " : "✗ Chưa đúng. ") + q.explain; };
         });
         $("#quiz-next").onclick = ask;
       };
@@ -240,7 +199,6 @@
         if (sent) return;
         sent = true; clearInterval(timer);
         var wrong = qs.filter(function (q) { return chosen(q) !== q.answer; });
-        if (App.mistake) wrong.forEach(function (q) { App.mistake({ id: "q" + q.id, text: q.text, options: q.options, answer: q.answer, explain: q.explain }); });
         var score = Math.round((qs.length - wrong.length) / qs.length * 100) / 10;
         var review = qs.map(function (q) {
           return '<div class="card"><p><b>' + esc(q.text) + "</b></p><p>" + (chosen(q) === q.answer ? "✓ Đúng" : "✗ Sai. Đáp án: " + esc(q.options[q.answer])) + "</p><p>" + esc(q.explain) + "</p></div>";
@@ -275,7 +233,7 @@
       return Promise.all([API.list("submissions"), API.list("learned"), API.list("lessons"), API.list("chapters"), API.list("assignments"), API.list("exams")]).then(function (r) {
         var subs = r[0].filter(function (s) { return s.studentId === me; });
         var learned = r[1].filter(function (x) { return x.studentId === me; }).map(function (x) { return x.lessonId; });
-        var scored = subs.filter(function (s) { return s.score != null && s.status !== "disabled"; });
+        var scored = subs.filter(function (s) { return s.score != null; });
         var avg = scored.length ? (scored.reduce(function (a, s) { return a + s.score; }, 0) / scored.length).toFixed(1) : "-";
         var name = function (s) { var x = (s.kind === "exam" ? r[5] : r[4]).find(function (i) { return i.id === s.refId; }); return x ? x.title : "(đã xoá)"; };
         $("#progress").innerHTML = '<div class="readout"><div class="stat">Điểm trung bình<strong>' + avg + '</strong></div><div class="stat">Lượt nộp<strong>' + subs.length + '</strong></div><div class="stat">Bài đã học<strong>' + learned.length + "</strong></div></div><h2>Tiến độ theo chương</h2>" +

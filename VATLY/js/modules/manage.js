@@ -8,7 +8,6 @@
     var root = $(cfg.el);
     root.innerHTML = '<div class="toolbar"><label>Tìm kiếm<input type="search" class="q"></label><label>Trạng thái<select class="st"><option value="">Tất cả</option></select></label><button type="button" class="btn add">+ Thêm ' + cfg.noun + '</button></div><div class="out"></div>';
     var out = $(".out", root), q = $(".q", root), st = $(".st", root);
-    if (cfg.readOnly) $(".add", root).remove();
     cfg.statuses.forEach(function (s) { st.add(new Option(App.label(s), s)); });
     function draw() {
       return API.list(cfg.table).then(function (rows) {
@@ -19,7 +18,7 @@
         out.innerHTML = App.table(cfg.columns.concat([
           ["Trạng thái", function (r) { return App.badge(r.status); }],
           ["Thao tác", function (r) {
-            return (cfg.readOnly ? "" : '<button type="button" class="btn small" data-act="edit" data-id="' + r.id + '">Sửa</button> ') +
+            return '<button type="button" class="btn small" data-act="edit" data-id="' + r.id + '">Sửa</button> ' +
               cfg.actions(r).map(function (a) { return '<button type="button" class="btn small ghost" data-act="' + a[0] + '" data-id="' + r.id + '">' + a[1] + "</button>"; }).join(" ");
           }]
         ]), shown);
@@ -38,7 +37,7 @@
       });
     }
     function move(rows, row, dir) {
-      var sorted = rows.filter(function (r) { return !cfg.group || r[cfg.group] === row[cfg.group]; }).sort(cfg.sort), other = sorted[sorted.findIndex(function (r) { return r.id === row.id; }) + dir];
+      var sorted = rows.slice().sort(cfg.sort), other = sorted[sorted.findIndex(function (r) { return r.id === row.id; }) + dir];
       if (!other) return Promise.resolve();
       return API.update(cfg.table, row.id, { order: other.order }).then(function () { return API.update(cfg.table, other.id, { order: row.order }); });
     }
@@ -54,7 +53,7 @@
       });
     }
     function reload() { App.loadInto(out, draw); }
-    if (!cfg.readOnly) $(".add", root).onclick = function () { API.list(cfg.table).then(function (rows) { edit(null, rows); }).catch(function (e) { App.toast(e.message, "error"); }); };
+    $(".add", root).onclick = function () { API.list(cfg.table).then(function (rows) { edit(null, rows); }).catch(function (e) { App.toast(e.message, "error"); }); };
     q.oninput = reload; st.onchange = reload; reload();
   }
 
@@ -69,20 +68,10 @@
   if (page === "lesson-editor") need("chapters", function (chapters) {
     var sims = [["", "Không có"], ["fbd", "Biểu đồ lực"]].concat(Object.keys(Sim.TYPES).map(function (k) { return [k, Sim.TYPES[k].name]; }));
     crud({
-      el: "#crud", table: "lessons", noun: "bài giảng", onNew: function (rec, rows) { rec.order = rows.reduce(function (n, l) { return Math.max(n, l.order || 0); }, 0) + 1; }, search: "title", statuses: ["draft", "published", "closed"], defaults: { status: "draft", chapterId: 1 },
+      el: "#crud", table: "lessons", noun: "bài giảng", search: "title", statuses: ["draft", "published", "closed"], defaults: { status: "draft", chapterId: 1 },
       columns: [col("Tên bài", "title"), ["Chương", function (r) { return esc(byId(chapters, r.chapterId)); }], ["Mô phỏng", function (r) { return esc((sims.find(function (s) { return s[0] === r.sim; }) || sims[0])[1]); }]],
       fields: [{ name: "title", label: "Tên bài", required: true }, { name: "chapterId", label: "Chương", type: "select", options: pick(chapters), number: true }, { name: "content", label: "Nội dung", type: "textarea", required: true }, { name: "sim", label: "Nhúng mô phỏng", type: "select", options: sims }, { name: "status", label: "Trạng thái", type: "select", options: options(["draft", "published", "closed"]) }],
       actions: function (r) { return [r.status === "published" ? ["closed", "Đóng"] : ["published", "Xuất bản"], ["delete", "Xoá"]]; }
-    });
-  });
-
-  if (page === "flashcard-editor") need("lessons", function (lessons) {
-    crud({
-      el: "#crud", table: "flashcards", noun: "flashcard", search: "front", statuses: ["active", "closed"], defaults: { status: "active", lessonId: lessons[0] && lessons[0].id },
-      sort: function (a, b) { return a.lessonId - b.lessonId || a.id - b.id; },
-      columns: [["Bài", function (r) { return esc(byId(lessons, r.lessonId)); }], col("Mặt trước (câu hỏi)", "front"), col("Mặt sau (đáp án)", "back")],
-      fields: [{ name: "lessonId", label: "Thuộc bài", type: "select", options: pick(lessons), number: true }, { name: "front", label: "Mặt trước (câu hỏi)", type: "textarea", required: true }, { name: "back", label: "Mặt sau (đáp án)", type: "textarea", required: true }, { name: "status", label: "Trạng thái", type: "select", options: options(["active", "closed"]) }],
-      actions: function (r) { return [r.status === "active" ? ["closed", "Ẩn"] : ["active", "Hiện"], ["delete", "Xoá"]]; }
     });
   });
 
@@ -136,17 +125,6 @@
         actions: function (r) { return [r.status === "active" ? ["cancelled", "Huỷ đề"] : ["active", "Khôi phục"]]; }
       });
     });
-    need("chapters", function (chapters) {
-      crud({
-        el: "#questions", table: "questions", noun: "câu hỏi", search: "text", statuses: ["active", "archived"], defaults: { status: "active", difficulty: "de", answer: 1 },
-        columns: [["Mã", function (r) { return r.id; }], col("Câu hỏi", "text"), ["Chương", function (r) { return esc(byId(chapters, r.chapterId)); }], ["Độ khó", function (r) { return App.label(r.difficulty); }]],
-        fields: [{ name: "text", label: "Nội dung câu hỏi", type: "textarea", required: true }, { name: "chapterId", label: "Chương", type: "select", options: pick(chapters), number: true }, { name: "options", label: "Các phương án (mỗi dòng một phương án)", type: "textarea", required: true }, { name: "answer", label: "Phương án đúng là dòng số", type: "number", min: 1, max: 6, required: true }, { name: "explain", label: "Giải thích", type: "textarea", required: true }, { name: "difficulty", label: "Độ khó", type: "select", options: options(["de", "trung_binh", "kho"]) }, { name: "status", label: "Trạng thái", type: "select", options: options(["active", "archived"]) }],
-        toForm: function (r) { return Object.assign({}, r, { options: r.options.join("\n"), answer: r.answer + 1 }); },
-        fromForm: function (d) { return Object.assign({}, d, { type: "choice", options: d.options.split("\n").map(function (o) { return o.trim(); }).filter(Boolean), answer: d.answer - 1 }); },
-        validate: function (rec) { return rec.options.length >= 2 && Number.isInteger(rec.answer) && rec.answer < rec.options.length ? "" : "Cần ít nhất 2 phương án và số dòng đúng phải hợp lệ."; },
-        actions: function (r) { return [r.status === "active" ? ["archived", "Lưu trữ"] : ["active", "Khôi phục"]]; }
-      });
-    });
     var grading = function () {
       App.loadInto($("#grading"), function () {
         return Promise.all([API.list("submissions"), API.list("users"), API.list("assignments")]).then(function (r) {
@@ -157,16 +135,8 @@
             ["Trả lời / đáp số", function (s) { var a = r[2].find(function (x) { return x.id === s.refId; }); return esc(s.answer) + " / " + (a ? esc(a.answer) : "-"); }],
             ["Điểm", function (s) { return s.score == null ? "-" : s.score; }],
             ["Trạng thái", function (s) { return App.badge(s.status); }],
-            ["Thao tác", function (s) { return '<button type="button" class="btn small" data-grade="' + s.id + '"' + (s.status === "disabled" ? " disabled" : "") + '>Chấm</button> <button type="button" class="btn small ghost" data-toggle="' + s.id + '">' + (s.status === "disabled" ? "Khôi phục" : "Vô hiệu hoá") + "</button>"; }]
+            ["Thao tác", function (s) { return '<button type="button" class="btn small" data-grade="' + s.id + '">Chấm</button>'; }]
           ], rows);
-          $$("[data-toggle]").forEach(function (b) {
-            b.onclick = function () {
-              var s = rows.find(function (x) { return x.id === Number(b.dataset.toggle); });
-              var status = s.status !== "disabled" ? "disabled" : s.score == null ? "pending" : "graded";
-              b.disabled = true;
-              API.update("submissions", s.id, { status: status }).then(function () { App.toast("Đã cập nhật bài nộp."); grading(); });
-            };
-          });
           $$("[data-grade]").forEach(function (b) {
             b.onclick = function () {
               var s = rows.find(function (x) { return x.id === Number(b.dataset.grade); });
@@ -184,14 +154,14 @@
   if (page === "class-stats") {
     App.loadInto($("#stats"), function () {
       return Promise.all([API.list("submissions"), API.list("users"), API.list("questions")]).then(function (r) {
-        var scored = r[0].filter(function (s) { return s.score != null && s.status !== "disabled"; });
+        var scored = r[0].filter(function (s) { return s.score != null; });
         if (!scored.length) { $("#stats").innerHTML = App.empty("Chưa có bài được chấm."); return; }
         var mean = function (a) { return a.reduce(function (t, s) { return t + s.score; }, 0) / a.length; };
         var students = r[1].filter(function (u) { return u.role === "student" && u.status === "active"; }).map(function (u) {
           var mine = scored.filter(function (s) { return s.studentId === u.id; });
           return { name: u.name, count: mine.length, avg: mine.length ? mean(mine) : null };
         });
-        var exams = scored.filter(function (s) { return s.kind === "exam"; });
+        var exams = r[0].filter(function (s) { return s.kind === "exam"; });
         var wrong = r[2].map(function (q) {
           var n = exams.filter(function (s) { return (s.wrong || []).indexOf(q.id) > -1; }).length;
           return { text: q.text, n: n };
@@ -224,22 +194,7 @@
     });
   }
 
-  if (page === "admin-topics") {
-    crud({
-      el: "#courses", table: "courses", noun: "khoá học", search: "title", statuses: ["active", "archived"], defaults: { status: "active", semester: "HKI" },
-      columns: [col("Tên khoá", "title"), col("Học kỳ", "semester")],
-      fields: [{ name: "title", label: "Tên khoá học", required: true }, { name: "semester", label: "Học kỳ", type: "select", options: [["HKI", "HKI"], ["HKII", "HKII"], ["Hè", "Hè"]] }, { name: "description", label: "Mô tả", type: "textarea", required: true }, { name: "syllabus", label: "Đề cương (các mục cách nhau dấu ;)", required: true }, { name: "status", label: "Trạng thái", type: "select", options: options(["active", "archived"]) }],
-      actions: function (r) { return [r.status === "active" ? ["archived", "Lưu trữ"] : ["active", "Khôi phục"]]; }
-    });
-    need("chapters", function (chapters) {
-      crud({
-        el: "#lesson-order", table: "lessons", noun: "bài giảng", search: "title", statuses: ["draft", "published", "closed"], readOnly: true, group: "chapterId",
-        sort: function (a, b) { return a.chapterId - b.chapterId || a.order - b.order; },
-        columns: [["Chương", function (r) { return esc(byId(chapters, r.chapterId)); }], col("Bài giảng", "title")],
-        actions: function () { return [["up", "↑ Lên"], ["down", "↓ Xuống"]]; }
-      });
-    });
-    need("courses", function (courses) {
+  if (page === "admin-topics") need("courses", function (courses) {
     crud({
       el: "#crud", table: "chapters", noun: "chương", search: "title", statuses: ["active", "cancelled"], defaults: { status: "active", courseId: 1 },
       sort: function (a, b) { return a.order - b.order; },
@@ -248,8 +203,7 @@
       onNew: function (rec, rows) { rec.order = rows.reduce(function (m, c) { return Math.max(m, c.order); }, 0) + 1; },
       actions: function (r) { return [["up", "↑ Lên"], ["down", "↓ Xuống"], r.status === "active" ? ["cancelled", "Huỷ"] : ["active", "Khôi phục"]]; }
     });
-    });
-  }
+  });
 
   if (page === "admin-dashboard") {
     App.loadInto($("#dash"), function () {

@@ -3,8 +3,6 @@
 Website hỗ trợ dạy và học Vật lý đại cương. HTML, CSS, JavaScript thuần, không cần cài đặt.
 
 ## Cách chạy
-**Phải giải nén trước, không mở trực tiếp trong file zip.**
-
 1. Giải nén.
 2. Mở `index.html` bằng trình duyệt (hoặc dùng Live Server trong VS Code).
 

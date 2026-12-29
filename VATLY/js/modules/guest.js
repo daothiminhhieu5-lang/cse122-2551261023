@@ -21,10 +21,12 @@
       return API.list("courses").then(function (rows) {
         var sem = $("#semester").value, q = $("#search").value.trim().toLowerCase();
         rows = rows.filter(function (c) { return c.status === "active" && (!sem || c.semester === sem) && c.title.toLowerCase().indexOf(q) > -1; });
+        var mine = App.store("physicssim_enrolled") || [];
         box.innerHTML = rows.length ? rows.map(function (c) {
+          var key = (App.user ? App.user.id : 0) + ":" + c.id, done = mine.indexOf(key) > -1;
           return '<article class="card"><h2>' + esc(c.title) + "</h2><p>" + esc(c.semester) + " · " + esc(c.description) + "</p><details><summary>Đề cương (syllabus)</summary><ul>" +
             c.syllabus.split(";").map(function (s) { return "<li>" + esc(s.trim()) + "</li>"; }).join("") +
-            '</ul></details><button type="button" class="btn" data-key="' + App.user.id + ":" + c.id + '">Vào học</button></article>';
+            '</ul></details><button type="button" class="btn" data-key="' + key + '"' + (done ? " disabled" : "") + ">" + (done ? "Đã đăng ký" : "Đăng ký khoá") + "</button></article>";
         }).join("") : App.empty("Không tìm thấy khoá học.");
       });
     };
@@ -32,9 +34,9 @@
     box.onclick = function (e) {
       var key = e.target.dataset.key;
       if (!key) return;
-      var list = App.store("physicssim_enrolled") || [];
-      if (list.indexOf(key) < 0) App.store("physicssim_enrolled", list.concat(key)); /* vẫn ghi lại khoá đã vào học */
-      location.href = "roadmap.html";
+      if (!App.user) { location.href = App.url("register.html"); return; }
+      App.store("physicssim_enrolled", (App.store("physicssim_enrolled") || []).concat(key));
+      App.toast("Đăng ký khoá học thành công."); run();
     };
     $("#semester").onchange = run; $("#search").oninput = run; run();
   }

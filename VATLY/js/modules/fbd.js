@@ -43,7 +43,6 @@
         if (ok) right++;
         z.classList.add(ok ? "ok" : "no");
       });
-      if (right === 4 && App.award) { App.confetti(); App.award("fbd"); }
       App.$(".result", el).textContent = "Đúng " + right + "/4 lực, " + right * 2.5 + " điểm." +
         (right < 4 ? " Gợi ý: trọng lực hướng xuống, phản lực vuông góc mặt sàn, ma sát ngược chiều chuyển động." : " Chính xác!");
     };
