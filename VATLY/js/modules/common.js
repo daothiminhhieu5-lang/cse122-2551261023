@@ -45,8 +45,9 @@
       return API.list("users").then(function (users) {
         var email = val("email").toLowerCase();
         if (users.some(function (u) { return u.email === email; })) fail("Email đã được dùng.");
-        return API.create("users", { name: val("name"), email: email, password: val("password"), role: "student", status: "pending" }).then(function () {
-          form.reset(); App.toast("Đã gửi đăng ký, chờ quản trị viên duyệt.");
+        return API.create("users", { name: val("name"), email: email, password: val("password"), role: "student", status: "active" }).then(function () {
+          form.reset(); App.toast("Đăng ký thành công, mời bạn đăng nhập.");
+          setTimeout(function () { location.href = "login.html"; }, 1200);
         });
       });
     });
