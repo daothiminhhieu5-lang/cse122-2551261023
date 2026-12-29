@@ -267,6 +267,18 @@
       },
       "description": "Bản nháp.",
       "status": "closed"
+    },
+    {
+      "id": 7,
+      "lessonId": 1,
+      "title": "Sự nổi (Ác-si-mét)",
+      "type": "buoyancy",
+      "params": {
+        "density": 600,
+        "volume": 4
+      },
+      "description": "Đổi khối lượng riêng và thể tích, xem vật nổi hay chìm.",
+      "status": "active"
     }
   ],
   "questions": [

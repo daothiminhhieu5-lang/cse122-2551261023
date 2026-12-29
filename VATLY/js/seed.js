@@ -37,7 +37,8 @@ window.SEED = {
     { id: 3, lessonId: 4, title: "Mạch điện nối tiếp", type: "circuit", params: { voltage: 12, r1: 4, r2: 8 }, description: "Đổi hiệu điện thế và điện trở.", status: "active" },
     { id: 4, lessonId: 5, title: "Khúc xạ ánh sáng", type: "refraction", params: { incident: 40, n1: 1, n2: 1.5 }, description: "Đổi góc tới và chiết suất.", status: "active" },
     { id: 5, lessonId: 1, title: "Định luật II Newton", type: "newton", params: { force: 20, mass: 4, friction: 0.1 }, description: "Đổi lực kéo, khối lượng, hệ số ma sát.", status: "active" },
-    { id: 6, lessonId: 2, title: "Ném ngang (đang soạn)", type: "projectile", params: { angle: 0, speed: 15 }, description: "Bản nháp.", status: "closed" }
+    { id: 6, lessonId: 2, title: "Ném ngang (đang soạn)", type: "projectile", params: { angle: 0, speed: 15 }, description: "Bản nháp.", status: "closed" },
+    { id: 7, lessonId: 1, title: "Sự nổi (Ác-si-mét)", type: "buoyancy", params: { density: 600, volume: 4 }, description: "Đổi khối lượng riêng và thể tích, xem vật nổi hay chìm.", status: "active" }
   ],
   questions: [
     { id: 1, chapterId: 1, type: "choice", difficulty: "de", text: "Đơn vị của lực trong hệ SI là gì?", options: ["Jun", "Niutơn", "Oát", "Pascal"], answer: 1, explain: "Lực đo bằng niutơn (N), 1 N = 1 kg.m/s².", status: "active" },

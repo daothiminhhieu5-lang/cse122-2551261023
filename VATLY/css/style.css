@@ -224,3 +224,12 @@ body:not([data-page=home]) main h1:not(.sr-only)::after,body:not([data-page=home
 .stamp{display:inline-block;border:4px solid var(--ok);color:var(--ok);border-radius:12px;padding:6px 18px;font-weight:900;font-size:1.3rem;transform:rotate(-6deg);animation:stamp .45s ease-out}
 @keyframes stamp{from{transform:scale(3) rotate(-6deg);opacity:0}}
 @media (prefers-reduced-motion:reduce){.space .star,.space .now circle,.stamp{animation:none}}
+
+/* 17. Trang hướng dẫn */
+.guide-sec summary{cursor:pointer;font-weight:800;font-size:1.1rem}
+.guide-sec{margin-bottom:14px}
+.guide-sec li{margin:6px 0}
+
+/* 18. Đồ thị và sổ công thức */
+canvas.graph{margin-top:10px}
+@media print{body[data-page=formulas] main,body[data-page=formulas] main *{visibility:visible}body[data-page=formulas] header,body[data-page=formulas] #print{display:none}body[data-page=formulas] main *{color:#111}}

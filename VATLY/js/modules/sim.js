@@ -30,6 +30,12 @@
     projectile: {
       name: "Ném xiên",
       planets: true,
+      graph: function (p) {
+        var g = p.g || G, a = rad(p.angle), v = p.speed;
+        return { end: 2 * v * Math.sin(a) / g || 1, names: ["Độ cao h (m)", "Vận tốc v (m/s)"], at: function (s) {
+          return [v * Math.sin(a) * s - g * s * s / 2, Math.hypot(v * Math.cos(a), v * Math.sin(a) - g * s)];
+        } };
+      },
       rate: function (p) { return Math.max(1, 2 * p.speed * Math.sin(rad(p.angle)) / (p.g || G) / 5); }, /* bay quá lâu thì tua nhanh */
       params: [["angle", "Góc ném (°)", 0, 85, 1], ["speed", "Vận tốc đầu (m/s)", 5, 40, 1]],
       info: function (p) {
@@ -47,9 +53,9 @@
         c.fillStyle = (PLANETS[p.planet] || PLANETS.earth).ground; c.fillRect(0, 320, W, 40); /* mặt đất hành tinh */
         line(c, 0, 320, W, 320, "#8be9fd", 3);
         c.setLineDash([3, 8]);
-        for (var s = 0; s < T; s += T / 60) { var q = pos(s), n = pos(Math.min(s + T / 60, T)); line(c, q[0], q[1], n[0], n[1], "rgba(139,233,253,.45)"); }
+        for (var s = 0; !p.rescue && s < T; s += T / 60) { var q = pos(s), n = pos(Math.min(s + T / 60, T)); line(c, q[0], q[1], n[0], n[1], "rgba(139,233,253,.45)"); }
         c.setLineDash([]);
-        if (g !== G && T > 0) { /* đường bay mờ của cùng cú ném trên Trái Đất */
+        if (!p.rescue && g !== G && T > 0) { /* đường bay mờ của cùng cú ném trên Trái Đất */
           var TE = 2 * v * Math.sin(a) / G;
           c.setLineDash([8, 6]);
           c.strokeStyle = "#fff"; c.lineWidth = 2; c.beginPath(); c.moveTo(30, 320);
@@ -58,7 +64,12 @@
           c.setLineDash([]);
           text(c, "Nét đứt: Trái Đất " + f(v * Math.cos(a) * TE) + " m", 420, 24);
         }
-        if (p.target) { /* lá cờ đánh dấu đích */
+        if (p.rescue) { /* phi hành gia đang chờ phao */
+          var ax = 30 + p.target * k;
+          c.fillStyle = "#eef1ff"; c.fillRect(ax - 11, 292, 22, 24); c.fillRect(ax - 10, 312, 8, 10); c.fillRect(ax + 2, 312, 8, 10);
+          dot(c, ax, 283, 15, "#eef1ff"); dot(c, ax, 283, 9, "#1b1f52"); dot(c, ax, 303, 4, "#ff7eb6");
+          line(c, ax - 11, 298, ax - 24, 280, "#eef1ff", 6);
+        } else if (p.target) { /* lá cờ đánh dấu đích */
           var tx = 30 + p.target * k;
           line(c, tx, 320, tx, 270, "#eef1ff", 3); c.fillStyle = "#ff7eb6"; c.fillRect(tx, 270, 30, 19);
           line(c, tx - 3 * k, 322, tx + 3 * k, 322, "#ff7eb6", 7);
@@ -88,6 +99,12 @@
     pendulum: {
       name: "Con lắc đơn",
       planets: true,
+      graph: function (p) {
+        var w = Math.sqrt((p.g || G) / p.length), A = p.amplitude;
+        return { end: 4 * Math.PI / w, repeat: true, names: ["Góc lệch (°)", "Tốc độ góc (°/s)"], at: function (s) {
+          return [A * Math.cos(w * s), -A * w * Math.sin(w * s)];
+        } };
+      },
       params: [["length", "Chiều dài dây (m)", 0.5, 2.5, 0.1], ["amplitude", "Biên độ góc (°)", 5, 40, 1]],
       info: function (p) { var g = p.g || G, T = 2 * Math.PI * Math.sqrt(p.length / g); return [["Trọng lực g (m/s²)", f(g)], ["Chu kì (s)", f(T)], ["Tần số (Hz)", f(1 / T)]]; },
       draw: function (c, p, t) {
@@ -150,8 +167,45 @@
         text(c, "Môi trường 1 (n1 = " + p.n1 + ")", 16, 24); text(c, "Môi trường 2 (n2 = " + p.n2 + ")", 16, 340);
       }
     },
+    buoyancy: {
+      name: "Sự nổi (Ác-si-mét)",
+      planets: true,
+      params: [["density", "Khối lượng riêng của vật (kg/m³)", 200, 2000, 50], ["volume", "Thể tích vật (lít)", 1, 8, 1]],
+      info: function (p) {
+        var g = p.g || G, under = Math.min(1, p.density / 1000);
+        var state = p.density < 1000 ? "Vật nổi" : p.density > 1000 ? "Vật chìm" : "Vật lơ lửng";
+        return [["Trạng thái", state], ["Trọng lực P (N)", f(p.density * p.volume / 1000 * g)], ["Lực đẩy Ác-si-mét FA (N)", f(1000 * under * p.volume / 1000 * g)], ["Phần chìm (%)", f(under * 100)]];
+      },
+      draw: function (c, p, t) {
+        var g = p.g || G, top = 150, floor = 330, s = Math.cbrt(p.volume) * 50;
+        /* vị trí cân bằng: nổi thì chìm một phần, nặng hơn nước thì xuống đáy */
+        var goal = p.density > 1000 ? floor - s : p.density == 1000 ? 210 : top - s * (1 - p.density / 1000);
+        var y = Math.min(floor - s, goal + (30 - goal) * Math.exp(-1.6 * t) * Math.cos(4 * t));
+        c.fillStyle = "rgba(56,160,246,.45)"; c.fillRect(160, top, 380, floor - top);
+        glow(c, "#ffd166", 12); c.fillStyle = p.density > 1000 ? "#aab3dc" : "#ffb347"; c.fillRect(350 - s / 2, y, s, s); c.shadowBlur = 0;
+        c.fillStyle = "rgba(56,160,246,.28)"; c.fillRect(160, top, 380, floor - top);
+        line(c, 160, top, 540, top, "#8be9fd", 3);
+        line(c, 160, 90, 160, floor, "#eef1ff", 5); line(c, 540, 90, 540, floor, "#eef1ff", 5); line(c, 158, floor, 542, floor, "#eef1ff", 5);
+        var P = p.density * p.volume / 1000 * g, FA = p.volume * g * Math.max(0, Math.min(1, (y + s - top) / s));
+        var k = 75 / Math.max(P, p.volume * g), cy = y + s / 2;
+        function arrow(x, len, color) {
+          var way = len < 0 ? -1 : 1;
+          if (Math.abs(len) < 1) return;
+          line(c, x, cy, x, cy + len, color, 5);
+          c.fillStyle = color; c.beginPath(); c.moveTo(x - 8, cy + len); c.lineTo(x + 8, cy + len); c.lineTo(x, cy + len + 11 * way); c.fill();
+        }
+        arrow(338, P * k, "#ff7eb6"); arrow(362, -FA * k, "#4ade80");
+        text(c, "Hồng: trọng lực P, xanh lá: lực đẩy FA", 20, 30);
+        text(c, "Nước: 1000 kg/m³", 560, 170);
+        return t >= 4;
+      }
+    },
     newton: {
       name: "Định luật II Newton",
+      graph: function (p) {
+        var a = (p.force - Math.min(p.force, p.friction * p.mass * G)) / p.mass;
+        return { end: a > 0 ? Math.sqrt(52 / a) : 5, names: ["Quãng đường s (m)", "Vận tốc v (m/s)"], at: function (s) { return [a * s * s / 2, a * s]; } };
+      },
       params: [["force", "Lực kéo F (N)", 0, 100, 1], ["mass", "Khối lượng m (kg)", 1, 20, 1], ["friction", "Hệ số ma sát", 0, 0.8, 0.05]],
       info: function (p) {
         var max = p.friction * p.mass * G, fms = Math.min(p.force, max);
@@ -171,6 +225,30 @@
     }
   };
 
+  /* Hai đồ thị theo thời gian: đường mờ là cả quá trình, đường sáng là phần đã chạy */
+  function plot(c, info, t) {
+    var now = info.repeat ? t % info.end : Math.min(t, info.end);
+    c.fillStyle = "#0b1f4d"; c.fillRect(0, 0, W, 190);
+    [0, 1].forEach(function (i) {
+      var x0 = 20 + i * 350, w = 310, pts = [], lo = 0, hi = 0;
+      for (var n = 0; n <= 80; n++) { var v = info.at(info.end * n / 80)[i]; pts.push(v); lo = Math.min(lo, v); hi = Math.max(hi, v); }
+      var span = hi - lo || 1;
+      function y(v) { return 165 - (v - lo) / span * 120; }
+      function x(s) { return x0 + s / info.end * w; }
+      function curve(upto, color, width) {
+        c.strokeStyle = color; c.lineWidth = width; c.beginPath(); c.moveTo(x0, y(info.at(0)[i]));
+        for (var n = 1; n <= 80; n++) { var s = Math.min(info.end * n / 80, upto); c.lineTo(x(s), y(info.at(s)[i])); }
+        c.stroke();
+      }
+      line(c, x0, y(0), x0 + w, y(0), "#5b6ea8", 1); line(c, x0, 40, x0, 168, "#5b6ea8", 1);
+      var color = i ? "#ffd166" : "#8be9fd";
+      curve(info.end, "rgba(255,255,255,.22)", 2); curve(now, color, 3);
+      dot(c, x(now), y(info.at(now)[i]), 5, color);
+      text(c, info.names[i] + ": " + f(info.at(now)[i]), x0, 24);
+      text(c, "t", x0 + w + 4, y(0) + 4);
+    });
+  }
+
   /* Gắn mô phỏng vào một vùng HTML. Trả về đối tượng để lấy tham số hiện tại. */
   function mount(el, type, initial, onDone) {
     var def = TYPES[type];
@@ -179,18 +257,25 @@
     def.params.forEach(function (d) { p[d[0]] = initial && initial[d[0]] != null ? Number(initial[d[0]]) : d[2]; });
     var game = !!(initial && initial.target), pick = def.planets && !game;
     if (pick) { p.planet = "earth"; p.g = G; }
+    if (game && initial.planet) { p.planet = initial.planet; p.g = PLANETS[initial.planet].g; p.rescue = !!initial.rescue; }
+    var graphs = !!def.graph && !game && !onDone;
     el.innerHTML = (pick ? '<div class="chips planets" role="group" aria-label="Chọn hành tinh">' + Object.keys(PLANETS).map(function (id) {
       return '<button type="button" class="chip" data-planet="' + id + '" aria-pressed="' + (id === "earth") + '">' + PLANETS[id].name + "</button>";
     }).join("") + "</div>" : "") + '<canvas width="700" height="360" role="img" aria-label="Mô phỏng ' + def.name + '"></canvas>' +
+      (graphs ? '<canvas class="graph" width="700" height="190" role="img" aria-label="Đồ thị theo thời gian"></canvas>' : "") +
       '<div class="actions"><button type="button" class="btn play">▶ Chạy</button><button type="button" class="btn ghost reset">↺ Đặt lại</button></div><div class="sliders"></div><div class="readout" aria-live="polite"></div>';
     if (initial && initial.target) p.target = initial.target; /* đích của trò chơi */
     var ctx = App.$("canvas", el).getContext("2d"), t = 0, running = false, last = 0, frame;
     var play = App.$(".play", el);
-    function paint() { sky(ctx, p.planet); return def.draw(ctx, p, t); }
+    var gctx = graphs ? App.$(".graph", el).getContext("2d") : null;
+    function paint() {
+      if (gctx) plot(gctx, def.graph(p), t);
+      sky(ctx, p.planet); return def.draw(ctx, p, t);
+    }
     function readout() {
       App.$(".readout", el).innerHTML = def.info(p).map(function (i) { return '<div class="stat">' + i[0] + "<strong>" + i[1] + "</strong></div>"; }).join("");
     }
-    function stop() { running = false; cancelAnimationFrame(frame); play.textContent = onDone ? "🚀 Bắn" : "▶ Chạy"; }
+    function stop() { running = false; cancelAnimationFrame(frame); play.textContent = onDone ? (p.rescue ? "🚀 Ném phao" : "🚀 Bắn") : "▶ Chạy"; }
     function tick(now) {
       if (!running) return;
       t += Math.min((now - last) / 1000, 0.05) * (def.rate ? def.rate(p) : 1); last = now;

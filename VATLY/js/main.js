@@ -20,8 +20,8 @@
   function url(file) { return file; } /* mọi trang HTML nằm cùng một thư mục */
 
   var MENU = {
-    guest: [["index.html", "Trang chủ"], ["courses.html", "Khoá học"], ["sim-library.html", "Thư viện"]],
-    student: [["roadmap.html", "Lộ trình"], ["simulation.html", "Thí nghiệm ảo"], ["detective.html", "Phá án"], ["practice.html", "Bài tập"], ["exam-taking.html", "Đề kiểm tra"], ["my-progress.html", "Tiến độ"]],
+    guest: [["index.html", "Trang chủ"], ["courses.html", "Khoá học"], ["sim-library.html", "Thư viện"], ["guide.html", "Hướng dẫn"]],
+    student: [["roadmap.html", "Lộ trình"], ["simulation.html", "Thí nghiệm ảo"], ["detective.html", "Phá án"], ["formulas.html", "Công thức"], ["practice.html", "Bài tập"], ["exam-taking.html", "Đề kiểm tra"], ["my-progress.html", "Tiến độ"]],
     teacher: [["lesson-editor.html", "Soạn bài"], ["flashcard-editor.html", "Flashcard"], ["sim-editor.html", "Thiết kế thí nghiệm"], ["assignment-manager.html", "Bài và chấm"], ["class-stats.html", "Thống kê lớp"]],
     admin: [["admin-dashboard.html", "Bảng điều khiển"], ["admin-users.html", "Tài khoản"], ["admin-topics.html", "Chương"]]
   };

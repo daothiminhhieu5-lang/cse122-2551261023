@@ -14,6 +14,12 @@
         var old = JSON.parse(raw);
         /* bản dữ liệu cũ thiếu bảng mới thì bổ sung từ dữ liệu mẫu */
         Object.keys(window.SEED).forEach(function (t) { if (!old[t]) old[t] = copy(window.SEED[t]); });
+        /* máy đã mở web từ trước: thêm thí nghiệm mẫu mới */
+        var sims = old.simulations;
+        window.SEED.simulations.forEach(function (s) {
+          if (s.type === "buoyancy" && !sims.some(function (x) { return x.type === s.type; }))
+            sims.push(Object.assign(copy(s), { id: sims.reduce(function (m, x) { return Math.max(m, x.id); }, 0) + 1 }));
+        });
         return old;
       }
     } catch (e) { if (memory) return memory; }
