@@ -1,5 +1,6 @@
 /* Phần dùng chung cho mọi trang: menu, đăng nhập, phân quyền, thông báo nổi, bảng, hộp thoại. */
 (function () {
+  var BASE = document.body.dataset.base || "";
   function $(sel, root) { return (root || document).querySelector(sel); }
   function $$(sel, root) { return Array.from((root || document).querySelectorAll(sel)); }
   /* Chống chèn mã độc: đổi ký tự đặc biệt trước khi đưa dữ liệu vào HTML */
@@ -15,28 +16,28 @@
       else localStorage.setItem(key, JSON.stringify(value));
     } catch (e) { return null; }
   }
-  var user = store("physicssim_user") || { id: 0, name: "Khách", role: "student", guest: true };
+  var user = store("physicssim_user");
   var page = location.pathname.split("/").pop() || "index.html";
-  function url(file) { return file; } /* mọi trang HTML nằm cùng một thư mục */
+  function url(file) { return file === "index.html" ? BASE + file : (BASE ? "" : "pages/") + file; }
 
   var MENU = {
-    guest: [["index.html", "Trang chủ"], ["courses.html", "Khoá học"], ["sim-library.html", "Thư viện"]],
-    student: [["roadmap.html", "Lộ trình"], ["simulation.html", "Thí nghiệm ảo"], ["detective.html", "Phá án"], ["practice.html", "Bài tập"], ["exam-taking.html", "Đề kiểm tra"], ["my-progress.html", "Tiến độ"]],
-    teacher: [["lesson-editor.html", "Soạn bài"], ["flashcard-editor.html", "Flashcard"], ["sim-editor.html", "Thiết kế thí nghiệm"], ["assignment-manager.html", "Bài và chấm"], ["class-stats.html", "Thống kê lớp"]],
+    guest: [["index.html", "Trang chủ"], ["courses.html", "Khoá học"], ["sim-library.html", "Thư viện thí nghiệm"]],
+    student: [["lesson-view.html", "Học bài"], ["simulation.html", "Thí nghiệm ảo"], ["practice.html", "Bài tập"], ["exam-taking.html", "Đề kiểm tra"], ["my-progress.html", "Tiến độ"]],
+    teacher: [["lesson-editor.html", "Soạn bài"], ["sim-editor.html", "Thiết kế thí nghiệm"], ["assignment-manager.html", "Bài và chấm"], ["class-stats.html", "Thống kê lớp"]],
     admin: [["admin-dashboard.html", "Bảng điều khiển"], ["admin-users.html", "Tài khoản"], ["admin-topics.html", "Chương"]]
   };
 
   function layout() {
     var links = MENU.guest.concat(user ? MENU[user.role] : []);
-    var account = !user.guest
+    var account = user
       ? '<a href="' + url("notifications.html") + '">Thông báo</a><a href="' + url("profile.html") + '">' + esc(user.name) + '</a><button type="button" class="btn small ghost" id="logout">Đăng xuất</button>'
-      : '<a href="' + url("login.html") + '">Đăng nhập</a>';
+      : '<a href="' + url("login.html") + '">Đăng nhập</a><a class="btn small" href="' + url("register.html") + '">Đăng ký</a>';
     $("#app-header").innerHTML =
       '<a class="skip" href="#main">Bỏ qua menu</a>' +
       '<a class="logo" href="' + url("index.html") + '">⚛ PhysicsSim</a>' +
       '<button type="button" class="btn ghost" id="menu-btn" aria-expanded="false" aria-controls="nav">☰ Menu</button>' +
       '<nav id="nav" aria-label="Menu chính"><ul>' + links.map(function (l) {
-        return '<li><a href="' + url(l[0]) + '"' + (l[0] === page || (l[0] === "roadmap.html" && page === "lesson-view.html") ? ' aria-current="page"' : "") + ">" + l[1] + "</a></li>";
+        return '<li><a href="' + url(l[0]) + '"' + (l[0] === page ? ' aria-current="page"' : "") + ">" + l[1] + "</a></li>";
       }).join("") + '</ul><div class="account">' + account +
       '<a href="' + url("settings.html") + '" aria-label="Cài đặt">⚙</a></div></nav>';
     $("#app-footer").innerHTML = "<p>PhysicsSim · Bài tập lớn CSE122 · Dữ liệu giả lập</p>";
@@ -120,31 +121,14 @@
     d.showModal();
   }
 
-  /* Phi hành gia dẫn đường (hình tự vẽ): hiện lời nhắn ở góc màn hình */
-  var ASTRO = '<svg viewBox="0 0 80 90" aria-hidden="true"><rect x="8" y="44" width="14" height="30" rx="7" fill="#aab3dc"/><rect x="20" y="46" width="40" height="34" rx="14" fill="#eef1ff"/><rect x="24" y="74" width="13" height="14" rx="5" fill="#c9cfe8"/><rect x="43" y="74" width="13" height="14" rx="5" fill="#c9cfe8"/><circle cx="40" cy="30" r="28" fill="#eef1ff"/><ellipse cx="40" cy="31" rx="20" ry="17" fill="#1b1f52"/><circle cx="33" cy="29" r="3.5" fill="#8be9fd"/><circle cx="47" cy="29" r="3.5" fill="#8be9fd"/><path d="M34 37q6 5 12 0" fill="none" stroke="#8be9fd" stroke-width="2.5" stroke-linecap="round"/><circle cx="40" cy="62" r="6" fill="#ff7eb6"/></svg>';
-  var mascotTimer;
-  function mascot(message) {
-    var box = $("#mascot");
-    if (!box) {
-      box = document.createElement("div"); box.id = "mascot";
-      box.innerHTML = '<button type="button" aria-label="Đóng lời nhắn">' + ASTRO + '</button><p role="status"></p>';
-      document.body.appendChild(box);
-      $("button", box).onclick = function () { box.hidden = true; };
-    }
-    box.hidden = false;
-    $("p", box).textContent = message;
-    clearTimeout(mascotTimer);
-    mascotTimer = setTimeout(function () { box.hidden = true; }, 7000);
-  }
-
-  window.App = { mascot: mascot, astro: ASTRO, $: $, $$: $$, esc: esc, store: store, user: user, url: url, toast: toast, loadInto: loadInto, empty: empty, label: label, badge: badge, table: table, formDialog: formDialog };
+  window.App = { $: $, $$: $$, esc: esc, store: store, user: user, url: url, toast: toast, loadInto: loadInto, empty: empty, label: label, badge: badge, table: table, formDialog: formDialog };
 
   var theme = store("physicssim_theme");
   if (theme) document.documentElement.dataset.theme = theme;
 
   /* Phân quyền: <body data-role="student"> chỉ cho sinh viên vào */
   var need = document.body.dataset.role;
-  if (need && need !== "student" && user.guest) { location.replace(url("login.html") + "?next=" + page); return; }
+  if (need && !user) { location.replace(url("login.html") + "?next=" + page); return; }
   if (need && need !== "any" && user.role !== need) { location.replace(url("403.html")); return; }
   layout();
   window.App.ready = true;

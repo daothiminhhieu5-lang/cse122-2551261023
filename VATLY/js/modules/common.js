@@ -71,7 +71,7 @@
   }
 
   if (page === "settings") {
-    $("#theme").value = App.store("physicssim_theme") || "dark";
+    $("#theme").value = App.store("physicssim_theme") || "light";
     $("#theme").onchange = function () { App.store("physicssim_theme", this.value); document.documentElement.dataset.theme = this.value; App.toast("Đã đổi giao diện."); };
     $("#reset").onclick = function () {
       if (!confirm("Đưa toàn bộ dữ liệu về mẫu ban đầu?")) return;

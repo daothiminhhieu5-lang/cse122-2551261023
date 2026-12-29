@@ -24,12 +24,12 @@ window.SEED = {
     { id: 5, courseId: 2, title: "Quang học và sóng", order: 5, status: "active" }
   ],
   lessons: [
-    { id: 1, order: 1, chapterId: 1, title: "Định luật Newton", status: "published", sim: "fbd", content: "Định luật I: vật giữ nguyên trạng thái đứng yên hoặc chuyển động thẳng đều nếu hợp lực bằng 0.\nĐịnh luật II: F = m.a, gia tốc cùng hướng với hợp lực.\nĐịnh luật III: lực và phản lực cùng phương, ngược chiều, bằng độ lớn, đặt vào hai vật khác nhau." },
-    { id: 2, order: 2, chapterId: 1, title: "Chuyển động ném xiên", status: "published", sim: "projectile", content: "Tách chuyển động thành hai phương.\nPhương ngang: x = v0.cos(a).t (đều).\nPhương đứng: y = v0.sin(a).t - g.t²/2 (biến đổi đều).\nTầm xa: L = v0².sin(2a)/g." },
-    { id: 3, order: 3, chapterId: 1, title: "Dao động con lắc đơn", status: "published", sim: "pendulum", content: "Với góc lệch nhỏ, con lắc đơn dao động điều hoà.\nChu kì: T = 2π.√(l/g), không phụ thuộc khối lượng." },
-    { id: 4, order: 4, chapterId: 3, title: "Định luật Ohm", status: "published", sim: "circuit", content: "Cường độ dòng điện: I = U/R.\nHai điện trở nối tiếp: R = R1 + R2.\nCông suất: P = U.I." },
-    { id: 5, order: 5, chapterId: 5, title: "Khúc xạ ánh sáng", status: "published", sim: "refraction", content: "Định luật Snell: n1.sin(i) = n2.sin(r).\nPhản xạ toàn phần xảy ra khi n1 > n2 và i lớn hơn góc giới hạn." },
-    { id: 6, order: 6, chapterId: 2, title: "Nguyên lí I nhiệt động lực học", status: "draft", sim: "", content: "ΔU = A + Q." }
+    { id: 1, chapterId: 1, title: "Định luật Newton", status: "published", sim: "fbd", content: "Định luật I: vật giữ nguyên trạng thái đứng yên hoặc chuyển động thẳng đều nếu hợp lực bằng 0.\nĐịnh luật II: F = m.a, gia tốc cùng hướng với hợp lực.\nĐịnh luật III: lực và phản lực cùng phương, ngược chiều, bằng độ lớn, đặt vào hai vật khác nhau." },
+    { id: 2, chapterId: 1, title: "Chuyển động ném xiên", status: "published", sim: "projectile", content: "Tách chuyển động thành hai phương.\nPhương ngang: x = v0.cos(a).t (đều).\nPhương đứng: y = v0.sin(a).t - g.t²/2 (biến đổi đều).\nTầm xa: L = v0².sin(2a)/g." },
+    { id: 3, chapterId: 1, title: "Dao động con lắc đơn", status: "published", sim: "pendulum", content: "Với góc lệch nhỏ, con lắc đơn dao động điều hoà.\nChu kì: T = 2π.√(l/g), không phụ thuộc khối lượng." },
+    { id: 4, chapterId: 3, title: "Định luật Ohm", status: "published", sim: "circuit", content: "Cường độ dòng điện: I = U/R.\nHai điện trở nối tiếp: R = R1 + R2.\nCông suất: P = U.I." },
+    { id: 5, chapterId: 5, title: "Khúc xạ ánh sáng", status: "published", sim: "refraction", content: "Định luật Snell: n1.sin(i) = n2.sin(r).\nPhản xạ toàn phần xảy ra khi n1 > n2 và i lớn hơn góc giới hạn." },
+    { id: 6, chapterId: 2, title: "Nguyên lí I nhiệt động lực học", status: "draft", sim: "", content: "ΔU = A + Q." }
   ],
   simulations: [
     { id: 1, lessonId: 2, title: "Chuyển động ném xiên", type: "projectile", params: { angle: 45, speed: 20 }, description: "Đổi góc ném và vận tốc đầu.", status: "active" },
@@ -71,7 +71,6 @@ window.SEED = {
     { id: 5, studentId: 5, kind: "exam", refId: 2, answer: "", score: 10, status: "graded", feedback: "", wrong: [], createdAt: "2026-12-24" },
     { id: 6, studentId: 5, kind: "assignment", refId: 3, answer: "4", score: null, status: "pending", feedback: "", createdAt: "2026-12-27" }
   ],
-  flashcards: [{"id": 1, "lessonId": 1, "front": "Đơn vị của lực là gì?", "back": "Niutơn (N)", "status": "active"}, {"id": 2, "lessonId": 2, "front": "Góc ném nào cho tầm xa lớn nhất (bỏ qua sức cản)?", "back": "45°", "status": "active"}, {"id": 3, "lessonId": 3, "front": "Muốn con lắc dao động chậm hơn thì làm gì?", "back": "Tăng chiều dài dây", "status": "active"}, {"id": 4, "lessonId": 4, "front": "Đơn vị của điện trở là gì?", "back": "Ôm (Ω)", "status": "active"}, {"id": 5, "lessonId": 5, "front": "Chiết suất của không khí xấp xỉ bằng bao nhiêu?", "back": "1", "status": "active"}],
   learned: [ { id: 1, studentId: 3, lessonId: 1 } ],
   results: [],
   notifications: [

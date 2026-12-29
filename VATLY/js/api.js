@@ -2,7 +2,7 @@
    Mọi hàm trả về Promise và trễ 250ms để giống gọi máy chủ thật.
    Thêm ?state=error hoặc ?state=empty vào địa chỉ để xem trạng thái lỗi / rỗng. */
 (function () {
-  var KEY = "physicssim_db_v2";
+  var KEY = "physicssim_db";
   var memory = null; // dùng khi trình duyệt chặn LocalStorage
 
   function copy(x) { return JSON.parse(JSON.stringify(x)); }
@@ -10,12 +10,7 @@
   function load() {
     try {
       var raw = localStorage.getItem(KEY);
-      if (raw) {
-        var old = JSON.parse(raw);
-        /* bản dữ liệu cũ thiếu bảng mới thì bổ sung từ dữ liệu mẫu */
-        Object.keys(window.SEED).forEach(function (t) { if (!old[t]) old[t] = copy(window.SEED[t]); });
-        return old;
-      }
+      if (raw) return JSON.parse(raw);
     } catch (e) { if (memory) return memory; }
     var db = copy(window.SEED);
     save(db);
